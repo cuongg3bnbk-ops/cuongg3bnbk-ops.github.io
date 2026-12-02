@@ -1,0 +1,3587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-color="terracotta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TN3 Hub">
+<title>Top Notch 3 — Knowledge Review Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   HUMANIST MODERN — warm neutrals, editorial type, calm spacing
+   ============================================================ */
+:root {
+  --bg: #faf7f2;
+  --bg2: #f2ede4;
+  --card: #ffffff;
+  --card2: #fdfbf6;
+  --line: #e7dfd2;
+  --line-strong: #d8cfbd;
+
+  --tx: #2a2520;
+  --tx2: #6b6257;
+  --tx3: #8a8075; /* AA pass on --bg */
+
+  --p: #b85c38;
+  --p2: #9d4a2b;
+  --a: #7f9270;
+  --a2: #65785a;
+
+  --g: #5f7c4d;
+  --r: #a8453f;
+  --y: #a87e2e;
+  --o: #c77843;
+  --pk: #a55f7a;
+
+  --p-tint: rgba(184, 92, 56, .09);
+  --p-tint-strong: rgba(184, 92, 56, .16);
+  --g-tint: rgba(95, 124, 77, .12);
+  --r-tint: rgba(168, 69, 63, .12);
+  --y-tint: rgba(168, 126, 46, .14);
+
+  --grad: var(--p);
+
+  --sh: 0 1px 2px rgba(42, 37, 32, .03), 0 8px 24px rgba(42, 37, 32, .04);
+  --sh-sm: 0 1px 2px rgba(42, 37, 32, .04);
+
+  --fs: 16px;
+  --mobile-nav-h: 68px;
+  --topbar-bg: rgba(250, 247, 242, .94);
+
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1a1614;
+  --bg2: #221c19;
+  --card: #26201b;
+  --card2: #2d2621;
+  --line: #3a322a;
+  --line-strong: #4a4034;
+
+  --tx: #efe8de;
+  --tx2: #b8ac9e;
+  --tx3: #9a8f82; /* bumped for AA contrast */
+
+  --p: #d4825f;
+  --p2: #e0956f;
+  --a: #a4b494;
+  --a2: #b7c7a8;
+
+  --g: #8ba66e;
+  --r: #d67c73;
+  --y: #d9b56a;
+  --o: #d9985f;
+  --pk: #c47f9a;
+
+  --p-tint: rgba(212, 130, 95, .12);
+  --p-tint-strong: rgba(212, 130, 95, .22);
+  --g-tint: rgba(139, 166, 110, .16);
+  --r-tint: rgba(214, 124, 115, .16);
+  --y-tint: rgba(217, 181, 106, .16);
+
+  --sh: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .15);
+  --sh-sm: 0 1px 2px rgba(0, 0, 0, .25);
+  --topbar-bg: rgba(26, 22, 20, .94);
+}
+
+:root[data-color="terracotta"] { --p: #b85c38; --p2: #9d4a2b; --a: #7f9270; --a2: #65785a; }
+:root[data-color="sage"]       { --p: #5f7c4d; --p2: #4a6539; --a: #b8853f; --a2: #9d7033; }
+:root[data-color="ochre"]      { --p: #b8853f; --p2: #9d7033; --a: #b85c38; --a2: #9d4a2b; }
+:root[data-color="clay"]       { --p: #b87860; --p2: #9d5c44; --a: #7f9270; --a2: #65785a; }
+:root[data-color="ink"]        { --p: #4a4540; --p2: #2a2520; --a: #8a857c; --a2: #6e685f; }
+:root[data-color="plum"]       { --p: #8a5c72; --p2: #6d475a; --a: #b8853f; --a2: #9d7033; }
+
+:root[data-theme="dark"][data-color="terracotta"] { --p: #d4825f; --p2: #e0956f; --a: #a4b494; --a2: #b7c7a8; }
+:root[data-theme="dark"][data-color="sage"]       { --p: #8ba66e; --p2: #a0bc83; --a: #d9b56a; --a2: #e5c47c; }
+:root[data-theme="dark"][data-color="ochre"]      { --p: #d9b56a; --p2: #e5c47c; --a: #d4825f; --a2: #e0956f; }
+:root[data-theme="dark"][data-color="clay"]       { --p: #d99880; --p2: #e5b099; --a: #a4b494; --a2: #b7c7a8; }
+:root[data-theme="dark"][data-color="ink"]        { --p: #d6cdbf; --p2: #ece3d4; --a: #a89d90; --a2: #b8afa3; }
+:root[data-theme="dark"][data-color="plum"]       { --p: #c49db1; --p2: #d6b3c4; --a: #d9b56a; --a2: #e5c47c; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-size: var(--fs);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background .25s ease, color .25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+a { color: var(--p); text-decoration: none; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--p); }
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--p); outline-offset: 2px; border-radius: 6px;
+}
+
+.h1, .h2, .brand .t, .fc .word, .kpi .val, .wotd .en,
+.badge-modal-in .t, .q-prompt, .q-prompt .en, .hero-title {
+  font-family: 'Fraunces', Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-optical-sizing: auto;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.app { display: grid; grid-template-columns: 252px 1fr; grid-template-rows: 68px 1fr; min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
+body.focus-mode .sidebar { display: none; }
+body.focus-mode .app { grid-template-columns: 1fr; }
+body.focus-mode .hud-pill, body.focus-mode .mobile-nav { opacity: .3; pointer-events: none; }
+
+.topbar {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 24px;
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  position: sticky; top: 0; z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  min-height: 68px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .logo {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: var(--p); display: grid; place-items: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.brand .t {
+  font-size: 18px; font-weight: 500; color: var(--tx);
+  letter-spacing: -0.015em; line-height: 1.1;
+}
+
+.hud { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.hud-pill {
+  display: flex; align-items: center; gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px; border-radius: 6px;
+  background: transparent; border: 1px solid var(--line);
+  font-size: 12px; font-weight: 600; color: var(--tx2);
+  position: relative; transition: border-color .15s;
+}
+.hud-pill .v { color: var(--p); font-weight: 700; font-family: 'Inter', sans-serif; }
+.hud-pill.help { cursor: pointer; min-width: 40px; justify-content: center; }
+.hud-pill.help:hover { border-color: var(--p); color: var(--tx); }
+
+.xp-wrap { width: 160px; height: 5px; border-radius: 99px; background: var(--bg2); overflow: hidden; position: relative; }
+.xp-bar { height: 100%; background: var(--p); transition: width .4s ease; border-radius: 99px; }
+
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 8px;
+  background: transparent; border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 15px;
+  transition: .15s; color: var(--tx2);
+}
+.icon-btn:hover { background: var(--p-tint); border-color: var(--p); color: var(--p); }
+.hamburger { display: none; }
+
+.sidebar {
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  padding: 22px 12px; overflow-y: auto;
+  height: calc(100vh - 68px); position: sticky; top: 68px;
+}
+.nav-sec {
+  font-size: 10.5px; font-weight: 700; color: var(--tx3);
+  letter-spacing: 1.4px; padding: 14px 14px 8px; text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  min-height: 44px;
+  padding: 10px 14px; border-radius: 6px;
+  color: var(--tx2); font-size: 13.5px; font-weight: 500;
+  transition: .15s; margin-bottom: 1px; width: 100%; text-align: left;
+  font-family: 'Inter', sans-serif;
+}
+.nav-item:hover { background: var(--p-tint); color: var(--tx); }
+.nav-item.active { background: var(--p-tint); color: var(--p); font-weight: 600; }
+.nav-item .ic { width: 20px; text-align: center; font-size: 14px; opacity: .85; }
+
+.main { padding: 36px 44px 90px; overflow-x: hidden; }
+.view { display: none; animation: fade .35s ease; }
+.view.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+  box-shadow: var(--sh-sm);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.h1 {
+  font-size: 32px; font-weight: 500; letter-spacing: -0.02em;
+  line-height: 1.15; margin-bottom: 8px; color: var(--tx);
+}
+.h2 {
+  font-size: 19px; font-weight: 500; letter-spacing: -0.01em;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  color: var(--tx); line-height: 1.3;
+}
+.sub { color: var(--tx2); font-size: 14px; margin-bottom: 22px; line-height: 1.6; }
+
+.grid { display: grid; gap: 18px; }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.kpi {
+  padding: 22px 24px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line);
+  position: relative;
+}
+.kpi .lbl {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px;
+  color: var(--tx3); text-transform: uppercase;
+}
+.kpi .val {
+  font-size: 34px; font-weight: 500; margin-top: 10px;
+  color: var(--p); letter-spacing: -0.02em; line-height: 1.05;
+}
+.kpi .hint { font-size: 12.5px; color: var(--tx2); margin-top: 6px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px;
+  padding: 12px 22px; border-radius: 6px;
+  font-weight: 600; font-size: 14px; letter-spacing: 0.01em;
+  transition: .18s; border: 1px solid transparent;
+  white-space: nowrap; font-family: 'Inter', sans-serif;
+}
+.btn-primary { background: var(--p); color: #fff; border-color: var(--p); }
+.btn-primary:hover { background: var(--p2); border-color: var(--p2); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--tx); border-color: var(--line-strong); }
+.btn-ghost:hover { border-color: var(--p); color: var(--p); }
+.btn-danger { background: transparent; color: var(--r); border-color: var(--line-strong); }
+.btn-danger:hover { border-color: var(--r); background: var(--r-tint); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none !important; }
+.btn-sm { min-height: 40px; padding: 9px 16px; font-size: 13px; border-radius: 6px; }
+
+/* Hero CTA — the big one */
+.hero-cta {
+  display: block; width: 100%; text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  cursor: pointer;
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+}
+.hero-cta:hover {
+  border-color: var(--p);
+  transform: translateY(-1px);
+  box-shadow: var(--sh);
+}
+.hero-cta::after {
+  content: ""; position: absolute; top: 0; left: 0; bottom: 0;
+  width: 4px; background: var(--p);
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
+  color: var(--p); text-transform: uppercase; margin-bottom: 12px;
+}
+.hero-title {
+  font-size: 28px; font-weight: 500; letter-spacing: -0.015em;
+  line-height: 1.2; color: var(--tx); margin-bottom: 8px;
+}
+.hero-sub { font-size: 14.5px; color: var(--tx2); line-height: 1.6; }
+.hero-arrow {
+  position: absolute; top: 50%; right: 36px; transform: translateY(-50%);
+  font-size: 26px; color: var(--p); transition: transform .2s;
+}
+.hero-cta:hover .hero-arrow { transform: translateY(-50%) translateX(6px); }
+
+/* Compact strip — quest + streak */
+.strip {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-bottom: 24px;
+}
+.strip-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px 22px;
+}
+.strip-eyebrow {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px;
+  color: var(--tx3); text-transform: uppercase; margin-bottom: 8px;
+}
+.strip-main {
+  font-size: 15px; font-weight: 500; color: var(--tx); margin-bottom: 8px;
+}
+.strip-main b { font-weight: 600; color: var(--p); }
+.strip-hint {
+  font-size: 12.5px; color: var(--tx2); margin-top: 8px;
+}
+
+.bar { height: 6px; border-radius: 99px; background: var(--bg2); overflow: hidden; position: relative; }
+.bar > i { display: block; height: 100%; background: var(--p); border-radius: 99px; transition: width .5s ease; }
+.bar.g > i { background: var(--g); }
+.bar.r > i { background: var(--r); }
+
+.ring-wrap { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.ring { position: relative; width: 108px; height: 108px; flex-shrink: 0; }
+.ring svg { transform: rotate(-90deg); }
+.ring .r-bg { fill: none; stroke: var(--bg2); stroke-width: 8; }
+.ring .r-fg { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .8s ease; }
+.ring .r-txt {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-weight: 500; font-size: 22px; font-family: 'Fraunces', serif;
+  color: var(--tx); letter-spacing: -0.02em;
+}
+
+.unit-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 4px; border-bottom: 1px solid var(--line);
+  cursor: pointer; transition: .18s; min-height: 72px;
+}
+.unit-row:last-child { border-bottom: none; }
+.unit-row:hover { padding-left: 10px; }
+.unit-row .num {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--p-tint); color: var(--p);
+  display: grid; place-items: center; font-weight: 700;
+  font-size: 14px; flex-shrink: 0; font-family: 'Fraunces', serif;
+}
+.unit-row .meta { flex: 1; min-width: 0; }
+.unit-row .ttl { font-weight: 600; font-size: 15px; margin-bottom: 3px; color: var(--tx); }
+.unit-row .dt { font-size: 12.5px; color: var(--tx2); }
+.unit-row .pct { font-weight: 600; color: var(--p); font-size: 14px; min-width: 46px; text-align: right; font-family: 'Fraunces', serif; }
+
+.heatmap { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; overflow-x: auto; padding-bottom: 6px; }
+.hm-cell { width: 12px; height: 12px; border-radius: 2px; background: var(--bg2); border: 1px solid transparent; }
+.hm-cell.on { background: var(--p); }
+.hm-cell.today { outline: 2px solid var(--p); outline-offset: 1px; }
+
+.fc-stage { display: grid; place-items: center; padding: 36px 10px; perspective: 1400px; touch-action: pan-y; }
+.fc {
+  width: min(560px, 100%); height: 320px; position: relative;
+  transform-style: preserve-3d; transition: transform .6s cubic-bezier(.4,.2,.2,1);
+  cursor: pointer; user-select: none;
+}
+.fc.flip { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: var(--radius-lg); padding: 36px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; box-shadow: var(--sh);
+  border: 1px solid var(--line); background: var(--card);
+}
+.fc-front { background: var(--card); }
+.fc-back { background: var(--card2); transform: rotateY(180deg); }
+.fc .word {
+  font-size: 38px; font-weight: 500; letter-spacing: -0.02em;
+  line-height: 1.15; color: var(--p); word-break: break-word;
+}
+.fc .emoji { font-size: 48px; margin-bottom: 12px; line-height: 1; }
+.fc .hint {
+  font-size: 11px; color: var(--tx3); margin-top: 16px;
+  letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600;
+}
+.fc .meaning { font-size: 24px; font-weight: 500; line-height: 1.35; color: var(--tx); font-family: 'Fraunces', serif; }
+.fc .colloc {
+  margin-top: 16px; padding: 7px 14px;
+  background: var(--p-tint); border-radius: 5px;
+  font-size: 12.5px; color: var(--p); font-style: italic;
+}
+
+.q-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 32px; margin-bottom: 18px;
+}
+.q-prompt { font-size: 22px; font-weight: 500; margin-bottom: 8px; line-height: 1.4; color: var(--tx); }
+.q-prompt .en { color: var(--p); }
+.q-choices { display: grid; gap: 10px; margin-top: 22px; }
+.choice {
+  padding: 15px 20px; border-radius: 6px;
+  background: transparent; border: 1px solid var(--line-strong);
+  font-size: 15px; font-weight: 500; text-align: left;
+  transition: .15s; display: flex; align-items: center; gap: 14px;
+  color: var(--tx); min-height: 56px;
+}
+.choice:hover { border-color: var(--p); background: var(--p-tint); }
+.choice.correct { border-color: var(--g); background: var(--g-tint); color: var(--g); animation: pop-correct .35s; }
+.choice.wrong { border-color: var(--r); background: var(--r-tint); color: var(--r); animation: shake .4s; }
+@keyframes pop-correct { 0% { transform: scale(1); } 50% { transform: scale(1.015); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.choice .k {
+  width: 26px; height: 26px; border-radius: 5px;
+  background: var(--bg2); color: var(--tx2);
+  display: grid; place-items: center; font-weight: 600;
+  font-size: 12px; flex-shrink: 0; font-family: 'Inter', sans-serif;
+}
+.choice.correct .k { background: var(--g); color: #fff; }
+.choice.wrong .k { background: var(--r); color: #fff; }
+
+.fill-input {
+  width: 100%; min-height: 52px; padding: 14px 18px; border-radius: 6px;
+  background: transparent; border: 1px solid var(--line-strong);
+  font-size: 16px; font-weight: 500; outline: none; transition: .15s;
+  color: var(--tx); font-family: 'Inter', sans-serif;
+}
+.fill-input::placeholder { color: var(--tx3); font-weight: 400; }
+.fill-input:focus { border-color: var(--p); background: var(--p-tint); }
+.fill-input.correct { border-color: var(--g); background: var(--g-tint); animation: pop-correct .35s; }
+.fill-input.wrong { border-color: var(--r); background: var(--r-tint); animation: shake .4s; }
+
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-item {
+  padding: 14px 16px; border-radius: 6px;
+  background: transparent; border: 1px solid var(--line-strong);
+  font-weight: 500; font-size: 14px; text-align: left;
+  transition: .15s; cursor: pointer; color: var(--tx); min-height: 48px;
+}
+.match-item:hover { border-color: var(--p); background: var(--p-tint); }
+.match-item.sel { border-color: var(--p); background: var(--p-tint); color: var(--p); }
+.match-item.matched { border-color: var(--g); background: var(--g-tint); color: var(--g); cursor: default; opacity: .7; }
+.match-item.wrong { border-color: var(--r); background: var(--r-tint); animation: shake .4s; }
+
+.tabs {
+  display: flex; gap: 2px; padding: 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px; overflow-x: auto; flex-wrap: nowrap;
+}
+.tab {
+  padding: 14px 18px; border-radius: 0; min-height: 44px;
+  font-weight: 500; font-size: 13.5px; color: var(--tx2);
+  white-space: nowrap; transition: .15s; position: relative;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font-family: 'Inter', sans-serif;
+}
+.tab:hover { color: var(--tx); }
+.tab.active { color: var(--p); border-bottom-color: var(--p); font-weight: 600; }
+
+.g-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
+}
+.g-head {
+  padding: 18px 22px; display: flex; align-items: center; gap: 12px;
+  cursor: pointer; font-weight: 600; font-size: 15px; transition: .15s;
+  color: var(--tx); min-height: 60px;
+}
+.g-head:hover { background: var(--p-tint); }
+.g-head .ch { margin-left: auto; transition: .3s; color: var(--tx3); font-size: 12px; }
+.g-card.open .g-head .ch { transform: rotate(90deg); color: var(--p); }
+.g-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.g-card.open .g-body { max-height: 8000px; }
+.g-body-in { padding: 0 22px 24px; }
+.g-formula {
+  padding: 12px 16px; background: var(--bg2);
+  border-left: 2px solid var(--p); border-radius: 4px;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 13px; margin: 8px 0; overflow-x: auto;
+  color: var(--tx);
+}
+.g-ex { font-size: 14px; color: var(--tx2); margin: 6px 0; padding-left: 16px; position: relative; }
+.g-ex::before { content: "—"; position: absolute; left: 0; color: var(--a); }
+.g-warn {
+  padding: 11px 16px; border-radius: 5px;
+  background: var(--y-tint); border-left: 2px solid var(--y);
+  font-size: 13px; color: var(--tx2); margin-top: 12px;
+}
+.g-warn b { color: var(--y); }
+
+/* Responsive grammar mindmap — HTML/CSS flexbox, no hard-coded SVG */
+.mindmap {
+  padding: 24px 18px;
+  background: var(--bg2);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.mindmap-center {
+  background: var(--p);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.mindmap-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 720px;
+}
+.mindmap-branch {
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--p);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.mindmap-branch-title {
+  font-weight: 600;
+  color: var(--p);
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+.mindmap-branch-formula {
+  color: var(--tx2);
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 11.5px;
+  word-break: break-word;
+}
+
+.chip {
+  padding: 9px 16px; border-radius: 6px; min-height: 44px;
+  background: transparent; border: 1px solid var(--line-strong);
+  font-weight: 500; font-size: 13px; transition: .15s; cursor: pointer;
+  color: var(--tx2); font-family: 'Inter', sans-serif;
+  display: inline-flex; align-items: center;
+}
+.chip:hover { border-color: var(--p); color: var(--p); }
+.chip.active { background: var(--p); color: #fff; border-color: var(--p); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.qz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+.qz-bar { flex: 1; min-width: 200px; }
+.qz-counter { font-weight: 600; font-size: 12.5px; color: var(--tx2); letter-spacing: 0.02em; }
+.qz-tools { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+
+.feedback {
+  padding: 14px 18px; border-radius: 6px; margin-top: 16px;
+  font-weight: 500; display: flex; align-items: center; gap: 10px;
+  animation: fade .3s; font-size: 14px;
+}
+.feedback.ok { background: var(--g-tint); color: var(--g); border: 1px solid var(--g-tint); border-left: 3px solid var(--g); }
+.feedback.no { background: var(--r-tint); color: var(--r); border: 1px solid var(--r-tint); border-left: 3px solid var(--r); }
+
+.unit-bar { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+.unit-bar .lbl { min-width: 90px; font-weight: 500; font-size: 13px; color: var(--tx2); }
+.unit-bar .bar { flex: 1; }
+.unit-bar .pc { min-width: 46px; text-align: right; font-weight: 600; font-size: 13px; color: var(--p); font-family: 'Fraunces', serif; }
+
+.search-in {
+  width: 100%; min-height: 52px; padding: 15px 20px; border-radius: 6px;
+  background: var(--card); border: 1px solid var(--line-strong);
+  font-size: 15px; outline: none; font-weight: 500;
+  margin-bottom: 18px; color: var(--tx);
+}
+.search-in::placeholder { color: var(--tx3); font-weight: 400; }
+.search-in:focus { border-color: var(--p); background: var(--card); }
+
+.result {
+  padding: 14px 4px; border-bottom: 1px solid var(--line);
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+}
+.result:last-child { border-bottom: none; }
+.result .en { font-weight: 600; font-size: 15px; color: var(--p); }
+.result .vi { color: var(--tx2); font-size: 14px; flex: 1; min-width: 120px; }
+.result .u {
+  font-size: 10.5px; font-weight: 600; padding: 3px 9px;
+  border-radius: 4px; background: var(--bg2); color: var(--tx2);
+  white-space: nowrap; letter-spacing: 0.04em;
+}
+
+.set-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+  gap: 16px; flex-wrap: wrap; min-height: 64px;
+}
+.set-row:last-child { border: none; padding-bottom: 0; }
+.set-row:first-child { padding-top: 0; }
+.set-row .lbl { font-weight: 600; font-size: 14px; color: var(--tx); }
+.set-row .dsc { font-size: 12.5px; color: var(--tx2); margin-top: 2px; }
+
+.switch {
+  width: 52px; height: 32px; border-radius: 99px;
+  background: var(--bg2); border: 1px solid var(--line-strong);
+  position: relative; transition: .2s; cursor: pointer; flex-shrink: 0;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--tx3); transition: .2s;
+}
+.switch.on { background: var(--p); border-color: var(--p); }
+.switch.on::after { left: 25px; background: #fff; }
+
+input[type=range] { width: 170px; accent-color: var(--p); cursor: pointer; height: 32px; }
+
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+.badge {
+  padding: 20px 14px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line);
+  text-align: center; transition: .2s;
+}
+.badge:hover { border-color: var(--p); }
+.badge.locked { opacity: .35; filter: grayscale(1); }
+.badge .ic { font-size: 30px; margin-bottom: 10px; }
+.badge .nm { font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--tx); }
+.badge .ds { font-size: 11px; color: var(--tx3); margin-top: 4px; line-height: 1.4; }
+
+.quest {
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px;
+}
+.quest:last-child { border-bottom: none; }
+.quest.done { opacity: .7; }
+.quest.done .ttl { text-decoration: line-through; text-decoration-color: var(--tx3); }
+.quest .ic { font-size: 20px; flex-shrink: 0; }
+.quest .body { flex: 1; min-width: 0; }
+.quest .ttl { font-weight: 500; font-size: 13.5px; color: var(--tx); }
+.quest .prg { font-size: 12px; color: var(--tx2); margin-top: 3px; }
+.quest .rwd { font-weight: 600; color: var(--p); font-size: 12.5px; white-space: nowrap; font-family: 'Fraunces', serif; }
+
+.empty { padding: 40px 20px; text-align: center; color: var(--tx2); }
+.empty .ic { font-size: 44px; margin-bottom: 12px; opacity: .7; }
+.empty .ttl { font-weight: 600; font-size: 15px; color: var(--tx); margin-bottom: 6px; }
+.empty .dsc { font-size: 13px; margin-bottom: 16px; }
+
+.lb-row {
+  display: grid; grid-template-columns: 44px 1fr 60px 80px;
+  gap: 12px; align-items: center;
+  padding: 14px 4px; border-bottom: 1px solid var(--line);
+  transition: .15s; min-height: 56px;
+}
+.lb-row:last-child { border-bottom: none; }
+.lb-row:hover { padding-left: 10px; }
+.lb-row.me { background: var(--p-tint); margin: 0 -8px; padding: 14px 12px; border-radius: 4px; border-bottom-color: transparent; }
+.lb-rank { font-weight: 600; font-size: 14px; text-align: center; color: var(--tx2); font-family: 'Fraunces', serif; }
+.lb-rank.gold { color: var(--y); }
+.lb-rank.silver { color: var(--tx3); }
+.lb-rank.bronze { color: var(--o); }
+.lb-name { font-weight: 500; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tx); }
+.lb-lv { font-weight: 600; color: var(--p); text-align: center; font-size: 13px; font-family: 'Fraunces', serif; }
+.lb-correct { font-weight: 500; color: var(--tx2); text-align: right; font-size: 13px; }
+.lb-you {
+  font-size: 9.5px; color: var(--p); font-weight: 700;
+  margin-left: 8px; padding: 2px 6px; border-radius: 3px;
+  background: var(--p-tint); letter-spacing: 0.06em;
+}
+
+.auth-box {
+  max-width: 420px; margin: 0 auto; padding: 28px;
+  border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
+}
+.auth-box input {
+  width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 6px;
+  background: transparent; border: 1px solid var(--line-strong);
+  font-size: 14px; font-weight: 500; outline: none; margin-bottom: 10px;
+  color: var(--tx); font-family: 'Inter', sans-serif;
+}
+.auth-box input::placeholder { color: var(--tx3); font-weight: 400; }
+.auth-box input:focus { border-color: var(--p); }
+.auth-tabs {
+  display: flex; gap: 2px; margin-bottom: 22px; padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.auth-tabs button {
+  flex: 1; padding: 12px; border-radius: 0; min-height: 44px;
+  font-weight: 500; font-size: 13.5px; color: var(--tx2); transition: .15s;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font-family: 'Inter', sans-serif;
+}
+.auth-tabs button.active { color: var(--p); border-bottom-color: var(--p); font-weight: 600; }
+.auth-msg { font-size: 12.5px; margin-top: 12px; min-height: 18px; text-align: center; color: var(--tx2); }
+
+#toast {
+  position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--card); border: 1px solid var(--line-strong);
+  padding: 13px 22px; border-radius: 6px; font-weight: 500; font-size: 13.5px;
+  z-index: 1000; box-shadow: var(--sh); opacity: 0; transition: .35s;
+  pointer-events: none; max-width: 90vw; text-align: center; color: var(--tx);
+  border-left: 3px solid var(--p);
+}
+@media (max-width:900px) { #toast { bottom: calc(var(--mobile-nav-h) + 16px + env(safe-area-inset-bottom)); } }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 2000; }
+.xp-pop {
+  position: fixed; font-weight: 600; font-size: 20px; color: var(--p);
+  pointer-events: none; z-index: 2001; animation: xpfly 1s ease forwards;
+  font-family: 'Fraunces', serif;
+}
+@keyframes xpfly {
+  0% { opacity: 0; transform: translateY(0) scale(.85); }
+  30% { opacity: 1; transform: translateY(-20px) scale(1.05); }
+  100% { opacity: 0; transform: translateY(-90px) scale(1); }
+}
+
+#badgeModal, #onboardModal, #shortcutsModal, #shopModal {
+  position: fixed; inset: 0; background: rgba(26, 22, 20, .55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  z-index: 3000; display: none; place-items: center; padding: 20px;
+}
+#badgeModal.show, #onboardModal.show, #shortcutsModal.show, #shopModal.show { display: grid; animation: fade .3s; }
+.modal-in {
+  background: var(--card); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg); padding: 32px;
+  max-width: 440px; width: 100%; max-height: 85vh; overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(26, 22, 20, .2);
+  position: relative;
+}
+.modal-in.wide { max-width: 560px; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 44px; height: 44px; border-radius: 6px;
+  background: transparent; border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 16px;
+  color: var(--tx2); transition: .15s;
+}
+.modal-close:hover { border-color: var(--p); color: var(--p); background: var(--p-tint); }
+
+.badge-modal-in .ic { font-size: 64px; margin-bottom: 12px; animation: pop .5s; text-align: center; }
+@keyframes pop { 0% { transform: scale(0); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.badge-modal-in .t {
+  font-size: 20px; font-weight: 500; color: var(--p);
+  margin-bottom: 8px; text-align: center; letter-spacing: -0.01em;
+}
+.badge-modal-in .d { color: var(--tx2); margin-bottom: 22px; text-align: center; font-size: 14px; }
+
+.ob-step {
+  padding: 18px 18px; border-radius: var(--radius);
+  background: var(--card2); border: 1px solid var(--line);
+  margin-bottom: 10px; display: flex; gap: 14px; align-items: flex-start;
+}
+.ob-step .num {
+  width: 30px; height: 30px; border-radius: 6px;
+  background: var(--p-tint); color: var(--p);
+  display: grid; place-items: center; font-weight: 600;
+  flex-shrink: 0; font-family: 'Fraunces', serif; font-size: 13px;
+}
+.ob-step .tt { font-weight: 600; margin-bottom: 4px; font-size: 14px; color: var(--tx); }
+.ob-step .ds { font-size: 12.5px; color: var(--tx2); line-height: 1.55; }
+
+.kbd-list { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+.kbd-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; background: var(--bg2); border-radius: 5px;
+  font-size: 13px; color: var(--tx2);
+}
+.kbd-row kbd {
+  display: inline-block; padding: 3px 9px;
+  background: var(--card); border: 1px solid var(--line-strong);
+  border-bottom-width: 2px; border-radius: 4px;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 11.5px; font-weight: 600; color: var(--tx);
+}
+
+.wotd {
+  padding: 22px 26px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.wotd::before {
+  content: "✦"; position: absolute; top: -28px; right: -14px;
+  font-size: 140px; color: var(--p); opacity: .06;
+  font-weight: 400; line-height: 1; pointer-events: none;
+}
+.wotd .en {
+  font-size: 22px; font-weight: 500; color: var(--p);
+  margin-bottom: 6px; word-break: break-word; letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.wotd .vi { color: var(--tx2); font-size: 14px; }
+
+.mobile-nav {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--topbar-bg); border-top: 1px solid var(--line);
+  z-index: 55; padding: 6px 4px env(safe-area-inset-bottom) 4px;
+  justify-content: space-around;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.mobile-nav button {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; min-height: 52px;
+  padding: 6px; font-size: 10px; color: var(--tx2); font-weight: 500;
+  border-radius: 6px; transition: .15s; font-family: 'Inter', sans-serif;
+}
+.mobile-nav button.active { color: var(--p); background: var(--p-tint); }
+.mobile-nav .ic { font-size: 18px; }
+
+.shop-card {
+  padding: 20px;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.shop-emoji { font-size: 44px; margin-bottom: 12px; }
+.shop-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--tx); }
+.shop-desc { font-size: 12.5px; color: var(--tx2); margin-bottom: 16px; }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; padding-bottom: 70px; }
+  .sidebar {
+    position: fixed; left: -270px; top: 68px; width: 250px; z-index: 60;
+    transition: left .3s; height: calc(100vh - 68px);
+    box-shadow: 20px 0 40px rgba(26, 22, 20, .08);
+  }
+  .sidebar.open { left: 0; }
+  .hamburger { display: grid; }
+  .main { padding: 24px 20px 100px; }
+  .h1 { font-size: 26px; }
+  .h2 { font-size: 17px; }
+  .fc { height: 280px; }
+  .fc .word { font-size: 28px; }
+  .fc .emoji { font-size: 40px; }
+  .fc .meaning { font-size: 18px; }
+  .xp-wrap { width: 100px; }
+  .hud-pill { padding: 5px 10px; font-size: 11px; }
+  .match-grid { grid-template-columns: 1fr; }
+  .mobile-nav { display: flex; }
+  body.focus-mode .mobile-nav { display: none; }
+  .lb-row { grid-template-columns: 36px 1fr 44px 64px; font-size: 13px; }
+  .card { padding: 22px; }
+  .q-card { padding: 24px; }
+  .strip { grid-template-columns: 1fr; }
+  .hero-cta { padding: 24px 24px; }
+  .hero-title { font-size: 22px; }
+  .hero-arrow { right: 20px; font-size: 22px; }
+}
+
+@media (max-width: 520px) {
+  .hud-pill.opt { display: none; }
+  .brand .t { display: none; }
+  .kpi .val { font-size: 28px; }
+  .main { padding: 20px 16px 100px; }
+  .wotd { padding: 20px; }
+  .wotd .en { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Open menu">☰</button>
+    <div class="brand"><div class="logo">🎓</div><div class="t">TN3 Review Hub</div></div>
+    <div class="hud">
+      <div class="hud-pill opt" title="Level">Lv <span class="v" id="hudLevel">1</span></div>
+      <div class="xp-wrap" title="XP progress"><div class="xp-bar" id="hudXpBar" style="width:0%"></div></div>
+      <div class="hud-pill" title="XP">⚡ <span class="v" id="hudXp">0</span></div>
+      <div class="hud-pill" title="Streak days">🔥 <span class="v" id="hudStreak">0</span></div>
+      <div class="hud-pill help opt" id="hudHelp" title="Shortcuts (?)">❓</div>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme (T)" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="nav-sec">Main</div>
+    <button class="nav-item" data-view="dashboard"><span class="ic">🏠</span>Dashboard</button>
+    <button class="nav-item" data-view="quiz"><span class="ic">🎯</span>Quiz</button>
+    <button class="nav-item" data-view="leaderboard"><span class="ic">🏆</span>Leaderboard</button>
+    <button class="nav-item" data-view="analytics"><span class="ic">📊</span>Analytics</button>
+    <button class="nav-item" data-view="badges"><span class="ic">🏅</span>Badges</button>
+    <button class="nav-item" data-view="search"><span class="ic">🔍</span>Search</button>
+    <button class="nav-item" data-view="settings"><span class="ic">⚙️</span>Settings</button>
+    <div class="nav-sec">Units</div>
+    <div id="unitNav"></div>
+  </aside>
+
+  <main class="main">
+    <section class="view active" id="view-dashboard"></section>
+    <section class="view" id="view-unit"></section>
+    <section class="view" id="view-quiz"></section>
+    <section class="view" id="view-leaderboard"></section>
+    <section class="view" id="view-analytics"></section>
+    <section class="view" id="view-badges"></section>
+    <section class="view" id="view-search"></section>
+    <section class="view" id="view-settings"></section>
+  </main>
+</div>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button data-view="dashboard"><span class="ic">🏠</span>Home</button>
+  <button data-view="quiz"><span class="ic">🎯</span>Quiz</button>
+  <button data-view="leaderboard"><span class="ic">🏆</span>Rank</button>
+  <button data-view="analytics"><span class="ic">📊</span>Stats</button>
+  <button data-view="settings"><span class="ic">⚙️</span>More</button>
+</nav>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="badgeModal"><div class="badge-modal-in modal-in" id="badgeModalIn"></div></div>
+<div id="onboardModal"><div class="modal-in" id="onboardModalIn"></div></div>
+<div id="shortcutsModal"><div class="modal-in wide" id="shortcutsModalIn"></div></div>
+<div id="shopModal"><div class="modal-in" id="shopModalIn"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function clone(o){return typeof structuredClone==="function"?structuredClone(o):JSON.parse(JSON.stringify(o))}
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s){return String(s||"").toLowerCase().trim().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ")}
+function normLoose(s){const base=norm(s);if(base.split(" ").length>=3)return base.replace(/^(to|a|an|the)\s+/,"");return base}
+
+/* Levenshtein distance — fuzzy matching for fill-in answers */
+function levenshtein(a, b){
+  a=String(a);b=String(b);
+  const m=a.length,n=b.length;
+  if(m===0)return n;
+  if(n===0)return m;
+  let prev=new Array(n+1);
+  let curr=new Array(n+1);
+  for(let j=0;j<=n;j++)prev[j]=j;
+  for(let i=1;i<=m;i++){
+    curr[0]=i;
+    for(let j=1;j<=n;j++){
+      curr[j]=a[i-1]===b[j-1]
+        ? prev[j-1]
+        : 1+Math.min(prev[j],curr[j-1],prev[j-1]);
+    }
+    [prev,curr]=[curr,prev];
+  }
+  return prev[n];
+}
+
+/* Lenient match — accepts typos, case, extra spaces, missing articles */
+function answersMatch(input, answer){
+  const a=normLoose(input),b=normLoose(answer);
+  if(a===b)return true;
+  if(a.replace(/ /g,"")===b.replace(/ /g,""))return true;
+  // Fuzzy: allow 1 typo for short, 2 for medium, 3 for long
+  const dist=levenshtein(a,b);
+  const maxAllowed = b.length<=5 ? 1 : b.length<=10 ? 2 : 3;
+  if(dist<=maxAllowed)return true;
+  // Word-level check: allow missing/extra articles
+  const wa=a.split(" ").filter(Boolean);
+  const wb=b.split(" ").filter(Boolean);
+  const stopwords=new Set(["a","an","the"]);
+  const waC=wa.filter(w=>!stopwords.has(w));
+  const wbC=wb.filter(w=>!stopwords.has(w));
+  if(waC.join(" ")===wbC.join(" "))return true;
+  // Word order agnostic (all words present)
+  if(waC.length===wbC.length){
+    const sa=[...waC].sort().join(" ");
+    const sb=[...wbC].sort().join(" ");
+    if(sa===sb)return true;
+  }
+  return false;
+}
+
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function utcFromYmd(s){const [y,m,d]=String(s).split("-").map(Number);return Date.UTC(y,m-1,d)}
+function dayDiff(a,b){return Math.round((utcFromYmd(a)-utcFromYmd(b))/86400000)}
+function reduceMotion(){return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches}
+function toast(msg,type="ok"){const t=$("#toast");if(!t)return;t.textContent=msg;t.style.borderLeftColor=type==="err"?"var(--r)":"var(--p)";t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-say]");
+  if(!b)return;
+  e.stopPropagation();
+  speak(b.dataset.say);
+});
+
+/* ============================================================
+   SFX + HAPTIC
+   ============================================================ */
+const sfx={
+  ctx:null,
+  get enabled(){return !!(typeof S!=="undefined" && S && S.sound)},
+  ensure(){if(this.ctx)return this.ctx;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){this.ctx=null}return this.ctx},
+  play(freq,dur=0.1,type="sine",vol=0.06){
+    if(!this.enabled||reduceMotion())return;
+    const ctx=this.ensure();if(!ctx)return;
+    try{
+      if(ctx.state==="suspended")ctx.resume();
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=type;o.frequency.value=freq;g.gain.value=vol;
+      o.connect(g);g.connect(ctx.destination);
+      const t=ctx.currentTime;
+      g.gain.setValueAtTime(vol,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.start(t);o.stop(t+dur);
+    }catch(e){}
+  },
+  correct(){this.play(880,0.08);setTimeout(()=>this.play(1320,0.12),80)},
+  wrong(){this.play(200,0.18,"sawtooth",0.05)},
+  levelUp(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>this.play(f,0.16),i*90))},
+  click(){this.play(660,0.03,"sine",0.03)},
+  flip(){this.play(520,0.05,"sine",0.04)}
+};
+function haptic(pattern=10){if(!S.haptic)return;if(reduceMotion())return;try{if("vibrate" in navigator)navigator.vibrate(pattern);}catch(e){}}
+function feedbackOK(evt){sfx.correct();haptic([15,40,15]);if(!reduceMotion())confetti(40);}
+function feedbackNO(){sfx.wrong();haptic([60,40,60]);}
+
+/* ============================================================
+   GRAMMAR QUIZ BANK
+   ============================================================ */
+const GRAMMAR_QUIZ = {
+  1:[
+    ["It's a beautiful day, ____?",["is it","isn't it","does it","doesn't it"],1,"It's a beautiful day, isn't it?"],
+    ["You're Lee, ____?",["aren't you","are you","don't you","do you"],0,"You're Lee, aren't you?"],
+    ["She speaks Thai, ____?",["doesn't she","does she","isn't she","is she"],0,"She speaks Thai, doesn't she?"],
+    ["He's going to drive, ____?",["isn't he","is he","doesn't he","does he"],0,"He's going to drive, isn't he?"],
+    ["They'll be here later, ____?",["won't they","will they","don't they","do they"],0,"They'll be here later, won't they?"],
+    ["You were there, ____?",["weren't you","were you","didn't you","did you"],0,"You were there, weren't you?"],
+    ["They left, ____?",["didn't they","did they","weren't they","were they"],0,"They left, didn't they?"],
+    ["It's been a great day, ____?",["hasn't it","has it","isn't it","is it"],0,"It's been a great day, hasn't it?"],
+    ["Ann would like Quito, ____?",["wouldn't she","would she","doesn't she","does she"],0,"Ann would like Quito, wouldn't she?"],
+    ["They can hear me, ____?",["can't they","can they","don't they","do they"],0,"They can hear me, can't they?"],
+    ["You're not from around here, ____?",["are you","aren't you","do you","don't you"],0,"You're not from around here, are you?"],
+    ["She doesn't speak Thai, ____?",["does she","doesn't she","is she","isn't she"],0,"She doesn't speak Thai, does she?"],
+    ["Before the class, she hadn't yet told them how she wanted to be addressed, ____?",["had she","hadn't she","did she","didn't she"],0,"...hadn't yet told them..., had she?"],
+    ["I can bring flowers as a gift for the hosts, ____?",["can't I","can I","do I","don't I"],0,"I can bring flowers..., can't I?"],
+    ["You won't be back in time for dinner, ____?",["will you","won't you","do you","don't you"],0,"You won't be back..., will you?"]
+  ],
+  2:[
+    ["I ____ see a dentist right away.",["might","must","can","should"],0,"I might see a dentist right away."],
+    ["The doctor ____ be able to see you tomorrow.",["will","must","might","can"],0,"The doctor will be able to see you tomorrow."],
+    ["You ____ have a fever. You look terrible.",["must","might","can","should"],0,"You must have a fever."],
+    ["She ____ be able to play tennis again in a week.",["will","must","might","can"],0,"She will be able to play tennis again."],
+    ["I ____ not be able to get there till 6:00.",["will","might","must","can"],1,"I might not be able to get there."],
+    ["They ____ not be able to cancel the appointment.",["must","will","might","can"],0,"They must not be able to cancel."],
+    ["You ____ be exhausted after that long trip.",["must","might","can","should"],0,"You must be exhausted."],
+    ["He ____ have a headache. He looks pale.",["must","might","can","should"],0,"He must have a headache."],
+    ["The dentist ____ have some time this afternoon.",["might","must","can","should"],0,"The dentist might have some time."],
+    ["I think I ____ be allergic to strawberries.",["must","might","can","should"],1,"I might be allergic."],
+    ["I'm not feeling well. I ____ go home.",["must","might","can","should"],2,"I should go home."],
+    ["You look awful! You ____ be in a lot of pain.",["must","might","can","should"],0,"You must be in a lot of pain."],
+    ["The doctor said I ____ come in next week.",["must","might","can","should"],2,"The doctor said I can come in."],
+    ["She's not answering. She ____ be out.",["must","might","can","should"],0,"She must be out."],
+    ["I ____ be able to park here - see the sign?",["must","might","can","should"],0,"I must be able to park here."]
+  ],
+  3:[
+    ["I got the company ____ to a new date for the meeting.",["agree","to agree","agreeing","agreed"],1,"get + O + to V."],
+    ["They got the students ____ up after the party.",["clean","to clean","cleaning","cleaned"],1,"get + O + to V."],
+    ["I had my assistant ____ the meeting.",["plan","to plan","planning","planned"],0,"have + O + V (bare)."],
+    ["They had the bellman ____ the guests' bags to their rooms.",["bring","to bring","bringing","brought"],0,"have + O + V (bare)."],
+    ["I made my brother ____ me finish the job.",["help","to help","helping","helped"],0,"make + O + V (bare)."],
+    ["They made him ____ the form.",["sign","to sign","signing","signed"],0,"make + O + V (bare)."],
+    ["Why don't you ____ your assistant ____ them?",["have / call","have / to call","get / call","make / to call"],0,"have + O + V."],
+    ["I'll never be able to ____ my brother ____ the laundry.",["get / do","get / to do","have / do","make / to do"],1,"get + O + to V."],
+    ["Why didn't you ____ your friends ____ up after the party?",["have / clean","get / to clean","make / clean","have / to clean"],0,"have + O + V."],
+    ["You should ____ the hotel ____ you your money back.",["get / give","get / to give","have / give","make / to give"],1,"get + O + to V."],
+    ["I had my suits ____.",["dry-clean","dry-cleaned","dry-cleaning","to dry-clean"],1,"Passive causative: have + O + V3."],
+    ["They're having the office ____ tomorrow.",["paint","painted","painting","to paint"],1,"Passive causative: have + O + V3."],
+    ["She can get her sandals ____ in an hour.",["repair","repaired","repairing","to repair"],1,"Passive causative: get + O + V3."],
+    ["I need to get these documents ____ a.s.a.p.",["copy","copied","copying","to copy"],1,"Passive causative: get + O + V3."],
+    ["Where can I get this bowl ____?",["gift wrap","gift wrapped","gift wrapping","to gift wrap"],1,"Passive causative: get + O + V3."]
+  ],
+  4:[
+    ["I didn't know ____ he wrote that book.",["what","that","if","whether"],1,"Noun clause with 'that'."],
+    ["I think ____ Junot Diaz's novels are fantastic.",["what","that","if","whether"],1,"Noun clause with 'that'."],
+    ["She forgot ____ Andrew Morton wrote biographies.",["what","that","if","whether"],1,"Noun clause with 'that'."],
+    ["Does Steven King have a new book out? — I think ____.",["it","so","that","this"],1,"Short answer with 'so'."],
+    ["We're both disappointed ____ his new book isn't very good.",["what","that","if","whether"],1,"Clause after predicate adjective."],
+    ["Were you surprised ____ the ending was sad?",["what","that","if","whether"],1,"Clause after predicate adjective."],
+    ["Could you tell me ____?",["where is the station","where the station is","where is the station?","where the station is?"],1,"Embedded question: normal word order."],
+    ["Do you know ____?",["what time is it","what time it is","what time is it?","what time it is?"],1,"Embedded question: normal word order."],
+    ["I wonder ____.",["does she like to read","if she likes to read","if does she like to read","she likes to read"],1,"Embedded yes/no question with 'if'."],
+    ["Can you tell me ____?",["where did you get that magazine","where you got that magazine","where did you got that magazine","where you get that magazine"],1,"Embedded question: normal word order."],
+    ["I've been wondering ____.",["is he a John Grisham fan","if he is a John Grisham fan","if is he a John Grisham fan","he is a John Grisham fan"],1,"Embedded yes/no question with 'if'."],
+    ["She asked me ____.",["what was I doing","what I was doing","what did I do","what I did"],1,"Embedded question: normal word order."],
+    ["I don't know ____.",["where is he","where he is","where is he?","where he is?"],1,"Embedded question."],
+    ["Do you remember ____?",["where did he live","where he lived","where he lives","where does he live"],1,"Embedded question."],
+    ["Could you explain ____?",["why isn't it working","why it isn't working","why isn't it working?","why it isn't working?"],1,"Embedded question."]
+  ],
+  5:[
+    ["Peter said, 'Be careful if you go out.'",["Peter said to be careful if you go out.","Peter said be careful if you go out.","Peter said that be careful if you go out.","Peter said if be careful if you go out."],0,"Indirect speech: imperative -> to V."],
+    ["They said, 'Read the weather report.'",["They said to read the weather report.","They said read the weather report.","They said that read the weather report.","They said if read the weather report."],0,"Indirect speech: imperative -> to V."],
+    ["She says, 'Don't go out without a full tank of gas.'",["She says not to go out without a full tank of gas.","She says to not go out without a full tank of gas.","She says don't go out without a full tank of gas.","She says that don't go out without a full tank of gas."],0,"Indirect speech: negative imperative -> not to V."],
+    ["She told Dan, 'Call me tomorrow.'",["She told Dan to call her the next day.","She told Dan call her tomorrow.","She told Dan to call me tomorrow.","She told Dan that call her the next day."],0,"Change pronoun and time adverb."],
+    ["They said, 'The weather is awful.'",["They said the weather was awful.","They said the weather is awful.","They said that the weather is awful.","They said the weather will be awful."],0,"Tense change: present -> past."],
+    ["Dan said, 'We all had the flu.'",["Dan said they all had had the flu.","Dan said they all had the flu.","Dan said we all had had the flu.","Dan said they all have the flu."],0,"Tense change: past -> past perfect."],
+    ["Maggie told her parents, 'Stay home.'",["Maggie told her parents to stay home.","Maggie told her parents stay home.","Maggie told her parents that stay home.","Maggie said her parents to stay home."],0,"tell + O + to V."],
+    ["Maggie said, 'Stay home.'",["Maggie said to stay home.","Maggie said stay home.","Maggie said that stay home.","Maggie told to stay home."],0,"say + to V."],
+    ["He said, 'I am going to the store.'",["He said he was going to the store.","He said he is going to the store.","He said I was going to the store.","He said he will go to the store."],0,"Tense change: am going -> was going."],
+    ["She said, 'I will call you.'",["She said she would call me.","She said she will call me.","She said I would call you.","She said she called me."],0,"Tense change: will -> would."],
+    ["They said, 'We can help.'",["They said they could help.","They said they can help.","They said we could help.","They said they will help."],0,"Tense change: can -> could."],
+    ["He told me, 'Don't be late.'",["He told me not to be late.","He told me to not be late.","He told me don't be late.","He told me that don't be late."],0,"tell + O + not to V."],
+    ["She said, 'I have finished.'",["She said she had finished.","She said she has finished.","She said I had finished.","She said she finished."],0,"Tense change: have finished -> had finished."],
+    ["They told us, 'Wait here.'",["They told us to wait there.","They told us wait here.","They told us to wait here.","They told us that wait there."],0,"Change here -> there."],
+    ["He said, 'I saw her yesterday.'",["He said he had seen her the day before.","He said he saw her yesterday.","He said he had seen her yesterday.","He said he sees her the day before."],0,"Tense change and time adverb."]
+  ],
+  6:[
+    ["I was going to get married (but I didn't).",["I had intended to get married (but I didn't).","I got married.","I will get married.","I am getting married."],0,"was/were going to for past intentions."],
+    ["They were going to study art (but they didn't).",["They had intended to study art (but they didn't).","They studied art.","They will study art.","They are studying art."],0,"was/were going to."],
+    ["She thought she would be a doctor (but she changed her mind).",["She thought she would become a doctor (but she changed her mind).","She became a doctor.","She will become a doctor.","She is becoming a doctor."],0,"would for future in the past."],
+    ["I should have studied medicine.",["I regret not studying medicine.","I studied medicine.","I should study medicine.","I will study medicine."],0,"should have + V3: regret."],
+    ["She shouldn't have divorced Sam.",["She regrets divorcing Sam.","She didn't divorce Sam.","She shouldn't divorce Sam.","She won't divorce Sam."],0,"shouldn't have + V3: regret."],
+    ["I may have failed the final exam.",["Perhaps I failed the final exam.","I definitely failed the final exam.","I can fail the final exam.","I will fail the final exam."],0,"may have + V3: past possibility."],
+    ["He might not have been able to make a living as a painter.",["Perhaps he couldn't make a living as a painter.","He definitely couldn't make a living.","He can't make a living.","He will not be able to make a living."],0,"might not have + V3."],
+    ["They would have been happy together.",["They could have been happy together.","They were happy together.","They will be happy together.","They are happy together."],0,"would have + V3: hypothetical past result."],
+    ["He could have prevented the accident.",["He had the ability to prevent the accident.","He prevented the accident.","He can prevent the accident.","He will prevent the accident."],0,"could have + V3: past possibility."],
+    ["She must have gone home early.",["She surely went home early.","She went home early.","She had to go home early.","She will go home early."],0,"must have + V3: confident deduction."],
+    ["The price must not have been acceptable.",["The price surely wasn't acceptable.","The price wasn't acceptable.","The price is not acceptable.","The price won't be acceptable."],0,"must not have + V3."],
+    ["I should have married Steven.",["I regret not marrying Steven.","I married Steven.","I should marry Steven.","I will marry Steven."],0,"should have + V3."],
+    ["I might have had children by now.",["Perhaps I have children by now.","I definitely have children by now.","I might have children someday.","I am having children now."],0,"might have + V3."],
+    ["You might not have been happy.",["Perhaps you weren't happy.","You definitely weren't happy.","You are not happy.","You will not be happy."],0,"might not have + V3."],
+    ["I could have been a CEO by now.",["I had the potential to be a CEO by now.","I am a CEO now.","I could be a CEO.","I will be a CEO."],0,"could have + V3."]
+  ],
+  7:[
+    ["A mariachi singer is someone ____ sings traditional Mexican music.",["who","which","whom","whose"],0,"who for a person as subject."],
+    ["Carnival is a great holiday for people ____ like parades.",["who","which","whom","whose"],0,"who for a person as subject."],
+    ["Anyone ____ doesn't wear a costume can't go to the festival.",["who","which","whom","whose"],0,"who for a person as subject."],
+    ["Thanksgiving is a celebration ____ takes place in November.",["who","which","whom","whose"],1,"that/which for a thing."],
+    ["The parade ____ commemorates Bastille Day is very exciting.",["who","that","whom","whose"],1,"that for a thing."],
+    ["The person ____ comes for dinner should bring a gift.",["who","which","whom","whose"],0,"who as subject."],
+    ["The person ____ you invite for dinner should bring a gift.",["who","which","whom","whose"],2,"whom as object (or who/that)."],
+    ["The song ____ you were listening to is fado music.",["who","that","whom","whose"],1,"that for a thing."],
+    ["The man ____ we invited to the party is from Senegal.",["who","which","whom","whose"],2,"whom as object."],
+    ["The traditional Chinese dress ____ is called a cheongsam.",["who","that","whom","whose"],1,"that for a thing."],
+    ["Anzac Day is a holiday ____ remembers the soldiers who died.",["who","that","whom","whose"],1,"that for a thing."],
+    ["The woman ____ designed our Halloween costumes was talented.",["who","which","whom","whose"],0,"who as subject."],
+    ["The celebrations ____ take place in Brazil are fun.",["who","that","whom","whose"],1,"that for a thing."],
+    ["People ____ celebrate April Fool's Day have fun.",["who","which","whom","whose"],0,"who as subject."]
+  ],
+  8:[
+    ["These vases ____ in Korea.",["make","are made","have made","are making"],1,"Passive present simple."],
+    ["English ____ all over the world.",["speaks","is spoken","has spoken","is speaking"],1,"Passive present simple."],
+    ["The office ____ every day.",["cleans","is cleaned","has cleaned","is cleaning"],1,"Passive present simple."],
+    ["Coffee ____ in Brazil.",["grows","is grown","has grown","is growing"],1,"Passive present simple."],
+    ["The Mona Lisa ____ by Leonardo da Vinci.",["paints","was painted","has painted","is painting"],1,"Passive past simple."],
+    ["The house ____ by my grandfather in 1950.",["built","was built","has built","is building"],1,"Passive past simple."],
+    ["The museum ____ by thousands last year.",["visited","was visited","has visited","visits"],1,"Passive past simple."],
+    ["The letter ____ yesterday.",["sent","was sent","has sent","sends"],1,"Passive past simple."],
+    ["The letter ____ tomorrow.",["sends","will send","will be sent","is sending"],2,"Passive future simple."],
+    ["The meeting ____ next Monday.",["will hold","will be held","holds","is holding"],1,"Passive future simple."],
+    ["If I ____ you, I wouldn't buy the Digicon.",["am","was","were","will be"],2,"Unreal conditional: If I were you."],
+    ["If Blueberry ____ a cutting-edge smart phone, it would outsell Strawberry.",["has","had","will have","would have"],1,"Unreal conditional: simple past in if-clause."],
+    ["If they see something first-rate, they ____ it.",["buy","will buy","bought","would buy"],0,"Real conditional: present -> present."],
+    ["If we take the bus to town, we ____ a lot of time.",["save","will save","saved","would save"],0,"Real conditional: present -> present (fact)."],
+    ["If you turned off your cell phone, it ____ bother the other theatergoers.",["won't","wouldn't","doesn't","didn't"],1,"Unreal conditional: would in result clause."]
+  ],
+  9:[
+    ["Our (advice / advices) to you (is / are) to avoid discussing politics.",["advice / is","advices / is","advice / are","advices / are"],0,"Advice is a non-count noun."],
+    ["(Poverty / The poverty) (was / were) the topic of the conference.",["Poverty / was","The poverty / was","Poverty / were","The poverty / were"],0,"Poverty is an abstract non-count noun."],
+    ["Both candidates have programs for (the health / health) and (educations / education).",["the health / educations","health / education","the health / education","health / educations"],1,"Abstract nouns without article."],
+    ["Making (peace / the peace) takes a lot of (work / works) and a long time.",["peace / work","the peace / work","peace / works","the peace / works"],0,"Peace and work are non-count nouns."],
+    ["Good news (is / are) hard to find these days.",["is","are","was","were"],0,"News always takes a singular verb."],
+    ["The newspaper reminded all 18-year-olds ____.",["vote","to vote","voting","voted"],1,"remind + O + to V."],
+    ["We urged them ____ letters against the death penalty.",["write","to write","writing","wrote"],1,"urge + O + to V."],
+    ["She agreed ____ the offer.",["accept","to accept","accepting","accepted"],1,"agree + to V."],
+    ["They refused ____ the new policy.",["implement","to implement","implementing","implemented"],1,"refuse + to V."],
+    ["He persuaded me ____ the job.",["take","to take","taking","took"],1,"persuade + O + to V."],
+    ["The teacher encouraged us ____ harder.",["study","to study","studying","studied"],1,"encourage + O + to V."],
+    ["I can't wait ____ you again.",["see","to see","seeing","saw"],1,"can't wait + to V."],
+    ["She plans ____ a new course.",["take","to take","taking","took"],1,"plan + to V."],
+    ["They warned us ____ late.",["not be","not to be","to not be","don't be"],1,"warn + O + not to V."],
+    ["We invited them ____ to our party.",["come","to come","coming","came"],1,"invite + O + to V."]
+  ],
+  10:[
+    ["Mexico is ____ of Guatemala.",["north","to the north","northern","the north"],0,"north of = to the north of."],
+    ["Honduras and El Salvador are located ____ the south.",["in","on","at","to"],3,"located to the south."],
+    ["Tikal is ____ the north.",["on","in","at","to"],1,"in the north."],
+    ["Guatemala City is ____ the south.",["on","in","at","to"],1,"in the south."],
+    ["Champerico is ____ the west coast of Guatemala.",["on","in","at","to"],0,"on the west coast."],
+    ["Flores is ____ the south shore of Lake Petén Itzá.",["on","in","at","to"],0,"on the south shore."],
+    ["El Rancho is located ____ the Motagua River.",["on","in","at","to"],0,"on the river."],
+    ["Canada is ____ the north of the United States.",["on","in","at","to"],3,"to the north of."],
+    ["It's too dark ____ hiking now.",["go","to go","going","went"],1,"too + adj + to V."],
+    ["Those cliffs are too steep ____.",["climb","to climb","climbing","climbed"],1,"too + adj + to V."],
+    ["It's too dangerous ____ children to go swimming there.",["to","for","of","with"],1,"too + adj + for + O + to V."],
+    ["The path is too slippery ____ safely.",["walk","to walk","walking","walked"],1,"too + adj + to V."],
+    ["It's really too foggy ____ hiking today.",["go","to go","going","went"],1,"too + adj + to V."],
+    ["Don't you think this map is too confusing ____?",["for us to understand","for us understand","to us understand","to us to understand"],0,"too + adj + for + O + to V."],
+    ["She's old enough ____.",["vote","to vote","voting","voted"],1,"adj + enough + to V."],
+    ["He isn't strong enough ____ the box.",["lift","to lift","lifting","lifted"],1,"adj + enough + to V."]
+  ]
+};
+
+/* ============================================================
+   UNITS DATA
+   ============================================================ */
+const UNITS = [
+{id:1,title:"Make Small Talk",vocab:[
+["wai","cử chỉ chào hỏi truyền thống Thái Lan","🙏","Thai wai greeting"],["business casual","phong cách công sở lịch sự","👔","dress business casual"],["denim","vải bò","👖","denim jeans"],["slacks","quần âu dài","👖","wear slacks"],["vibrate mode","chế độ rung","📳","put on vibrate mode"],
+["etiquette","phép tắc","🎎","business etiquette"],["affiliate","chi nhánh, công ty thành viên","🏢","company affiliate"],["agenda","chương trình nghị sự","📋","meeting agenda"],["When in Rome, do as the Romans do","Nhập gia tùy tục","🏛️","When in Rome..."],["Do you mind if I call you...?","Bạn có phiền nếu tôi gọi bạn là...?","🗣️","Do you mind if I call you...?"],
+["Absolutely not. Please do.","Hoàn toàn không phiền","✅","Absolutely not. Please do."],["No need to be so formal.","Không cần quá trang trọng","👕","No need to be so formal."],["Sawatdee-Kaa / Khrab","Xin chào (Thái)","🇹🇭","Sawatdee-Kaa"],["unbelievably","không thể tin được","😲","unbelievably busy"],["incredibly","vô cùng, cực kỳ","🤩","incredibly fast"],
+["really","thực sự","💯","really good"],["so","rất, quá","😮","so tired"],["pretty","khá là","🙂","pretty good"],["cultural literacy","hiểu biết văn hóa","🌍","cultural literacy"],["table manners","phép tắc ăn uống","🍽️","good table manners"],
+["punctuality","sự đúng giờ","⏰","importance of punctuality"],["impolite","bất lịch sự","🙅","impolite behavior"],["offensive","xúc phạm","😠","deeply offensive"],["customary","theo phong tục","🎏","it is customary to"],["taboo","điều cấm kỵ","🚫","cultural taboo"],
+["elders","người lớn tuổi","👴","respect elders"],["workforce","lực lượng lao động","👷","join the workforce"],["dating","việc hẹn hò","💑","dating customs"],["curfew","giờ giới nghiêm","⏳","strict curfew"],["grounded","bị phạt cấm túc","🚫","be grounded"],
+["double standard","tiêu chuẩn kép","⚖️","double standard"],["socially conservative","bảo thủ xã hội","🛡️","socially conservative"]
+],grammar:[
+  {
+    title:"Tag questions", sub:"Câu hỏi đuôi",
+    concept:"Dùng để xác nhận thông tin hoặc khuyến khích người khác trò chuyện.",
+    forms:[
+      ["Affirmative + Negative","S + V + ..., aren't/isn't/don't... + S?","It's a beautiful day, isn't it?","You're Lee, aren't you?"],
+      ["Negative + Affirmative","S + V + not + ..., are/is/do... + S?","She doesn't speak Thai, does she?","They didn't leave, did they?"]
+    ],
+    usage:["Confirm something you believe to be true.","Start a conversation."],
+    signals:["isn't it","aren't you","doesn't she","didn't they"],
+    examples:[["You're not from around here, are you?","You're not from around here, are you?"],["Before the class, she hadn't yet told them how she wanted to be addressed, had she?","She hadn't yet told them how she wanted to be addressed, had she?"]],
+    notes:["If the main clause uses 'I am', the tag is 'aren't I'."],
+    warn:["Don't use 'is it' for affirmative sentences."]
+  },
+  {
+    title:"The past perfect", sub:"Thì quá khứ hoàn thành",
+    concept:"Describes an action that happened BEFORE another action in the past.",
+    forms:[
+      ["Affirmative","S + had + V3/ed","Our flight had arrived by noon.","She had already met Kazuko."],
+      ["Negative","S + had + not + V3/ed","The meeting hadn't begun when we arrived.","I hadn't seen him before."],
+      ["Questions","Had + S + V3/ed?","Had you finished before the deadline?","Yes, I had. / No, I hadn't."]
+    ],
+    usage:["An action before another past action.","With 'by the time', 'before', 'after'."],
+    signals:["by","before","after","already","yet"],
+    examples:[["By April, he had started his new job.","By April, he had started his new job."],["When the tour started, Ann had already met Kazuko.","When the tour started, Ann had already met Kazuko."]],
+    notes:["In informal speech, simple past can sometimes replace past perfect."],
+    warn:["Don't use 'had had' unless genuinely needed."]
+  }
+]},
+{id:2,title:"Health Matters",vocab:[
+["dizzy","chóng mặt","💫","feel dizzy"],["nauseous","buồn nôn","🤢","feel nauseous"],["weak","yếu ớt","🫠","feel weak"],["short of breath","khó thở","😮‍💨","be short of breath"],["vomiting","nôn mửa","🤮","have vomiting"],
+["coughing","ho","🤧","have a coughing fit"],["sneezing","hắt hơi","🤧","keep sneezing"],["wheezing","thở khò khè","🫁","wheezing sound"],["pain in chest","đau ngực","🫀","sharp pain in chest"],["examination","khám bệnh","🩺","medical examination"],
+["injection","mũi tiêm","💉","get an injection"],["X-ray","chụp X-quang","🩻","take an X-ray"],["blood test","xét nghiệm máu","🩸","do a blood test"],["conventional medicine","y học hiện đại","🏥","conventional medicine doctor"],["homeopathy","vi lượng đồng căn","🌿","homeopathy treatment"],
+["herbal therapy","liệu pháp thảo dược","🌱","try herbal therapy"],["acupuncture","châm cứu","📍","acupuncture needles"],["spiritual healing","chữa bệnh tâm linh","🧘","spiritual healing session"],["painkiller","thuốc giảm đau","💊","take a painkiller"],["cold tablets","thuốc cảm","🤒","take cold tablets"],
+["nasal spray","thuốc xịt mũi","👃","use nasal spray"],["eye drops","thuốc nhỏ mắt","👁️","put in eye drops"],["antihistamine","thuốc kháng histamine","🤧","take an antihistamine"],["cough medicine","thuốc ho","🥤","drink cough medicine"],["antibiotic","thuốc kháng sinh","🦠","prescribe antibiotics"],
+["antacid","thuốc kháng acid","🔥","take an antacid"],["ointment","thuốc mỡ","🧴","apply ointment"],["vitamins","vitamin","🍊","take vitamins"],["dosage","liều lượng","⚖️","correct dosage"],["side effects","tác dụng phụ","⚠️","experience side effects"],
+["prescription","đơn thuốc","📝","write a prescription"],["remedies","phương thuốc","🌿","natural remedies"],["diluted","được pha loãng","💧","highly diluted"],["ailments","bệnh tật","🤕","common ailments"]
+],grammar:[
+  {
+    title:"Drawing conclusions with must", sub:"Đưa ra kết luận với must",
+    concept:"Use must to draw a logical conclusion — you think something is very likely true.",
+    forms:[
+      ["Affirmative","S + must + V (base)","You look awful! You must be in a lot of pain.","She must have a fever."],
+      ["Negative","S + must not (mustn't) + V (base)","That must not be an emergency.","He must not be hungry."]
+    ],
+    usage:["Logical conclusion based on evidence.","Must: surely / Must not: surely not."],
+    signals:["must be","must have","must not be"],
+    examples:[["You look awful! You must be in a lot of pain.","You look awful! You must be in a lot of pain."]],
+    notes:["Must is a modal — no conjugation."],
+    warn:["Do not add 'to' after must."]
+  },
+  {
+    title:"Will be able to; may and might", sub:"Khả năng trong tương lai và khả năng xảy ra",
+    concept:"Express future ability or a possible future event.",
+    forms:[
+      ["Future","S + will/won't + be able to + V","The doctor will be able to see you tomorrow.","She won't be able to come."],
+      ["Possibility","S + may/might (not) + V","The dentist might arrive a little late.","You may not need to come in right away."]
+    ],
+    usage:["Will be able to: future ability.","May/Might: possibility (not certain)."],
+    signals:["will be able to","may","might"],
+    examples:[["The doctor will be able to see you tomorrow.","The doctor will be able to see you tomorrow."]],
+    notes:["Combine: 'may be able to'."],
+    warn:["Don't say 'will can' — use 'will be able to'."]
+  }
+]},
+{id:3,title:"Getting Things Done",vocab:[
+["procrastinator","người hay trì hoãn","🐢","a classic procrastinator"],["to-do list","danh sách việc cần làm","📝","make a to-do list"],["self-motivated","có tính tự giác","💪","self-motivated learner"],["organized","có tổ chức, ngăn nắp","📋","stay organized"],["urgent","khẩn cấp","🚨","pretty urgent"],
+["dry-clean","giặt khô","👔","dry-clean a suit"],["repair shoes","sửa giày","👞","repair shoes"],["frame a picture","đóng khung tranh","🖼️","frame a picture"],["deliver a package","giao bưu kiện","📦","deliver a package"],["lengthen","làm dài ra","📏","lengthen a skirt"],
+["shorten","làm ngắn lại","✂️","shorten a dress"],["print a sign","in biển hiệu","🖨️","print a sign"],["copy a report","sao chép báo cáo","📄","copy a report"],["courteous","lịch sự, nhã nhặn","🎩","courteous staff"],["reliable","đáng tin cậy","🤝","reliable service"],
+["reasonable","hợp lý (giá cả)","💰","reasonable prices"],["efficient","hiệu quả","⚡","efficient service"],["workmanship","tay nghề","🛠️","good workmanship"],["professional","chuyên nghiệp","💼","professional attitude"],["send out announcements","gửi thông báo","📢","send out announcements"],
+["set up the projector","thiết lập máy chiếu","📽️","set up the projector"],["put up the signs","treo biển hiệu","🪧","put up the signs"],["handheld mike","micro cầm tay","🎤","a handheld mike"],["lapel mike","micro cài áo","🎙️","a lapel mike"],["hand out the agenda","phát chương trình","📋","hand out the agenda"],
+["podium","bục phát biểu","🎤","at the podium"],["a lifesaver","ân nhân","🦸","You're a lifesaver!"],["I owe you one","Tôi nợ bạn một lần","🤝","I owe you one."],["no sweat","không thành vấn đề","😅","No sweat."],["go out of their way","cố gắng hết sức","🚶","go out of their way to help"]
+],grammar:[
+  {
+    title:"The causative", sub:"Thể sai khiến",
+    concept:"Express having someone else do something.",
+    forms:[
+      ["GET","S + get + O + to V","I got the company to agree.","They got the students to clean up."],
+      ["HAVE","S + have + O + V (bare)","I had my assistant plan the meeting.","They had the bellman bring the bags."]
+    ],
+    usage:["Get: persuade, arrange.","Have: instruct, arrange."],
+    signals:["get someone to","have someone do"],
+    examples:[["I had my assistant plan the meeting.","I had my assistant plan the meeting."]],
+    notes:["Get + to V; Have + V (bare)."],
+    warn:["Don't say 'make + O + to V'."]
+  },
+  {
+    title:"The passive causative", sub:"Thể sai khiến bị động",
+    concept:"Arrange for a service to be done for you.",
+    forms:[
+      ["HAVE","S + have + O + V3/ed","I had my suits dry-cleaned.","They're having the office painted."],
+      ["GET","S + get + O + V3/ed","She can get her sandals repaired.","I need to get these documents copied."]
+    ],
+    usage:["Hire a service, arrange work.","Have and get are interchangeable."],
+    signals:["have something done","get something done"],
+    examples:[["I had my suits dry-cleaned.","I had my suits dry-cleaned."]],
+    notes:["Add 'by + O' to name who did it."],
+    warn:["Don't use 'have + O + V' for passive causative."]
+  }
+]},
+{id:4,title:"Reading for Pleasure",vocab:[
+["fiction","tiểu thuyết hư cấu","📖","fiction book"],["non-fiction","sách phi hư cấu","📚","non-fiction novel"],["novel","tiểu thuyết","📕","write a novel"],["mystery","trinh thám","🕵️","mystery novel"],["thriller","ly kỳ, giật gân","🔪","thriller movie"],
+["romance novel","tiểu thuyết lãng mạn","💖","romance novel"],["science fiction","khoa học viễn tưởng","🚀","science fiction story"],["short story","truyện ngắn","📄","collection of short stories"],["biography","tiểu sử","👤","write a biography"],["autobiography","tự truyện","✍️","read an autobiography"],
+["travel book","sách du ký","✈️","travel book"],["memoir","hồi ký","📖","write memoirs"],["self-help","sách kỹ năng sống","💡","self-help book"],["page-turner","sách cuốn hút","📖","It's a page-turner."],["cliff-hanger","kịch tính, hồi hộp","🧗","It's a cliff-hanger."],
+["best-seller","sách bán chạy","📈","best-seller list"],["fast read","đọc nhanh","⚡","It's a fast read."],["hard to follow","khó theo dõi","😵","hard to follow plot"],["trash","rác, tầm thường","🗑️","It's trash."],["amazing","tuyệt vời","🤩","amazing story"],
+["excellent","xuất sắc","🌟","excellent writing"],["exciting","thú vị, sôi nổi","🎢","exciting plot"],["fantastic","tuyệt vời","✨","fantastic book"],["fascinating","lôi cuốn","🧲","fascinating characters"],["funny","buồn cười","😂","funny scenes"],
+["hilarious","cực kỳ buồn cười","🤣","hilarious story"],["inspiring","truyền cảm hứng","🌱","inspiring memoir"],["thought-provoking","đáng suy ngẫm","🧠","thought-provoking article"],["curl up with","thu mình lại đọc sách","🛋️","curl up with a book"],["read aloud","đọc to lên","🗣️","read aloud to someone"],
+["listen to audio books","nghe sách nói","🎧","listen to audio books"],["do puzzles","giải câu đố","🧩","do puzzles"],["skim through","đọc lướt qua","👀","skim through a newspaper"],["read e-books","đọc sách điện tử","📱","read e-books"],["skimming","kỹ năng đọc lướt","🏃","skimming for general meaning"],
+["scanning","kỹ năng đọc quét","🔍","scanning for details"],["concentration","sự tập trung","🧘","improve concentration"],["distracted","bị phân tâm","🤯","get distracted easily"],["bombarded","bị tấn công dồn dập","💣","bombarded with ads"],["digital native","người sinh ra thời Internet","👶","digital native"]
+],grammar:[
+  {
+    title:"Noun clauses", sub:"Mệnh đề danh từ",
+    concept:"A group of words that functions as a noun, often starting with 'that'.",
+    forms:[
+      ["Affirmative","S + V + that + clause","I didn't know that he wrote that book.","I think that Junot Diaz's novels are fantastic."],
+      ["Short answer","S + think/believe/guess/hope + so","I think so.","I hope so."]
+    ],
+    usage:["Object of verbs of cognition.","'That' can be omitted."],
+    signals:["think that","believe that","know that"],
+    examples:[["I didn't know he wrote that book.","I didn't know he wrote that book."]],
+    notes:["Use 'so' in short answers."],
+    warn:["Don't say 'I think that so'."]
+  },
+  {
+    title:"Embedded questions", sub:"Câu hỏi lồng",
+    concept:"A question nested inside another sentence — used for politeness.",
+    forms:[
+      ["Yes/No","S + V + if/whether + S + V","I wonder if she likes to read.","Can you tell me whether he is a fan?"],
+      ["Wh-","S + V + wh-word + S + V","Could you tell me where you bought it?","Do you know what time it is?"]
+    ],
+    usage:["Polite questions.","Word order: S + V (no inversion)."],
+    signals:["I wonder if","Do you know where","Could you tell me"],
+    examples:[["Could you tell me where you bought it?","Could you tell me where you bought it?"]],
+    notes:["Use 'if' or 'whether' for yes/no."],
+    warn:["Don't invert in embedded questions: 'where it is', not 'where is it'."]
+  }
+]},
+{id:5,title:"Natural Disasters & Emergency",vocab:[
+["convey","truyền đạt","📨","convey a message"],["message","tin nhắn","💬","leave a message"],["excuse","lời xin lỗi, lý do","🙏","make an excuse"],["emergency","tình huống khẩn cấp","🚨","state of emergency"],["first-aid kit","bộ sơ cứu","🩹","pack a first-aid kit"],
+["flashlight","đèn pin","🔦","turn on the flashlight"],["shelter","nơi trú ẩn","🏕️","emergency shelter"],["evacuate","sơ tán","🚶","evacuate the area"],["tornado","lốc xoáy","🌪️","tornado warning"],["hurricane","bão lớn","🌀","hurricane season"],
+["typhoon","bão nhiệt đới","🌊","typhoon hit"],["flood","lũ lụt","🌊","flash flood"],["landslide","sạt lở đất","⛰️","trigger a landslide"],["drought","hạn hán","☀️","severe drought"],["casualties","thương vong","🔞","high casualties"],
+["death toll","số người chết","⚰️","rising death toll"],["property damage","thiệt hại tài sản","🏚️","extensive property damage"],["mild","nhẹ","🍃","mild weather"],["moderate","trung bình","⚖️","moderate damage"],["severe","nghiêm trọng","⚠️","severe storm"],
+["deadly","chết người","💀","deadly earthquake"],["catastrophic","thảm khốc","💥","catastrophic event"],["magnitude","cường độ","📏","magnitude 7.0"],["Richter scale","thang đo Richter","📊","on the Richter scale"],["population center","trung tâm dân cư","🏙️","near a population center"],
+["power outage","mất điện","🔌","power outage in the city"],["non-perishable food","thực phẩm khô","🥫","buy non-perishable food"],["battery","pin","🔋","extra batteries"],["match","diêm","🔥","box of matches"],["bottled water","nước đóng chai","💧","store bottled water"],
+["portable radio","đài xách tay","📻","portable radio"],["What a shame!","Thật đáng tiếc!","😔","What a shame!"],["Thank goodness for that!","Cảm ơn trời!","🙏","Thank goodness for that!"],["That sounds horrendous","Nghe thật khủng khiếp","😱","That sounds horrendous."]
+],grammar:[
+  {
+    title:"Indirect speech: imperatives", sub:"Câu mệnh lệnh gián tiếp",
+    concept:"Report someone's words without quotation marks.",
+    forms:[
+      ["Affirmative","S + said/told + (O) + to V","Peter said to be careful.","She told Dan to call her."],
+      ["Negative","S + said/told + (O) + not to V","She says not to go out.","They told me not to wait."]
+    ],
+    usage:["Report commands.","Use 'told' when the listener is named."],
+    signals:["told me to","said to"],
+    examples:[["Peter said to be careful if you go out during the storm.","Peter said to be careful if you go out during the storm."]],
+    notes:["Change pronouns and time/place adverbs."],
+    warn:["Don't say 'say + O + to V'."]
+  },
+  {
+    title:"Indirect speech: say and tell", sub:"Tường thuật với say/tell",
+    concept:"Report someone's statement.",
+    forms:[
+      ["SAY","S + say + (that) + S + V","They said the weather was awful.","Dan said he was tired."],
+      ["TELL","S + tell + O + (that) + S + V","Maggie told her parents to stay home.","She told me she was busy."]
+    ],
+    usage:["Say: no object needed.","Tell: object required."],
+    signals:["said that","told me that"],
+    examples:[["They said the weather was awful.","They said the weather was awful."]],
+    notes:["Backshift: present -> past, past -> past perfect."],
+    warn:["Don't say 'say me'."]
+  }
+]},
+{id:6,title:"Life Plans",vocab:[
+["tastes","sở thích, khẩu vị","👅","change tastes"],["make a living","kiếm sống","💰","make a living as a painter"],["pass the exam","đỗ kỳ thi","📝","pass the final exam"],["talk someone out of","khuyên can","🗣️","talk him out of it"],["change one's mind","thay đổi ý định","🔄","change my mind"],
+["talents","tài năng","🌟","natural talent"],["skills","kỹ năng","🛠️","soft skills"],["experience","kinh nghiệm","📋","work experience"],["knowledge","kiến thức","🧠","deep knowledge"],["qualifications","bằng cấp","🎓","job qualifications"],
+["athletic ability","khả năng thể thao","🏃","athletic ability"],["artistic ability","khả năng nghệ thuật","🎨","artistic ability"],["mathematical ability","khả năng toán học","🧮","mathematical ability"],["logical thinking","tư duy logic","⚙️","logical thinking"],["common sense","lẽ thường","🤔","use common sense"],
+["leadership skills","kỹ năng lãnh đạo","👑","leadership skills"],["compassion","lòng trắc ẩn","❤️","show compassion"],["manual dexterity","sự khéo léo đôi tay","🤲","manual dexterity"],["a good memory","trí nhớ tốt","🧠","have a good memory"],["volunteer","tình nguyện","🙋","volunteer for a task"],
+["assignment","nhiệm vụ","📌","volunteer for assignments"],["keen learner","người ham học hỏi","📚","a keen learner"],["prioritize","ưu tiên","📊","prioritize tasks"],["productive","năng suất","📈","productive worker"],["office politics","chính trị công sở","🏢","office politics"],
+["complainer","người hay than phiền","😩","a complainer"],["internalize","tiếp thu","🧠","internalize behavior"],["work habits","thói quen làm việc","⏰","good work habits"],["No kidding!","Thật á!","😲","No kidding!"],["How come?","Tại sao vậy?","❓","How come?"],
+["pick someone's brain","hỏi ý kiến","🧠","pick your brain"],["keep in mind","ghi nhớ","💡","keep that in mind"],["be on one's mind","đang bận tâm","🤔","What's on your mind?"],["settle on","quyết định chọn","🎯","settle on medicine"],["make up one's mind","đưa ra quyết định","✅","make up my mind"]
+],grammar:[
+  {
+    title:"Was/Were going to", sub:"Dự định trong quá khứ",
+    concept:"Describe past intentions (often unrealized).",
+    forms:[
+      ["Formula","S + was/were going to + V","I was going to get married (but I didn't).","They were going to study art."]
+    ],
+    usage:["Past intentions.","Often expresses a plan that changed."],
+    signals:["was going to","were going to"],
+    examples:[["I was going to be an artist, but I changed my mind.","I was going to be an artist, but I changed my mind."]],
+    notes:["'Would' is often used after thought / said / believed."],
+    warn:["Don't use 'would' alone for past plans."]
+  },
+  {
+    title:"Perfect modals", sub:"Động từ khuyết thiếu hoàn thành",
+    concept:"Express speculation or regret about the past.",
+    forms:[
+      ["should have","S + should have + V3/ed","I should have studied medicine.","She shouldn't have divorced Sam."],
+      ["may/might have","S + may/might have + V3/ed","I may have failed the exam.","He might not have been able to come."],
+      ["would have","S + would have + V3/ed","They would have been happy together.","I would have helped you."],
+      ["could have","S + could have + V3/ed","He could have prevented the accident.","She could have won."],
+      ["must have","S + must have + V3/ed","She must have gone home early.","They must not have been happy."]
+    ],
+    usage:["Regret: should have / shouldn't have.","Speculation: may/might/must + have.","Hypothetical result: would have.","Past ability: could have."],
+    signals:["should have","might have","must have"],
+    examples:[["I should have married Steven.","I should have married Steven."]],
+    notes:["Must have + V3 = surely happened."],
+    warn:["Don't say 'should of'."]
+  }
+]},
+{id:7,title:"Holidays and Traditions",vocab:[
+["set off fireworks","bắn pháo hoa","🎆","set off fireworks"],["march in parades","diễu hành","🎺","march in parades"],["have picnics","đi dã ngoại","🧺","have picnics"],["pray","cầu nguyện","🙏","pray at the temple"],["send cards","gửi thiệp","💌","send cards"],
+["give gifts","tặng quà","🎁","give gifts"],["wish each other well","chúc nhau những điều tốt đẹp","🥂","wish each other well"],["remember the dead","tưởng nhớ người đã khuất","🕯️","remember the dead"],["wear costumes","mặc trang phục hóa trang","👻","wear costumes"],["seasonal holiday","ngày lễ theo mùa","🍂","seasonal holiday"],
+["historical holiday","ngày lễ lịch sử","🏛️","historical holiday"],["religious holiday","ngày lễ tôn giáo","🛐","religious holiday"],["moon cake","bánh trung thu","🥮","eat moon cakes"],["custom","phong tục","🎎","local custom"],["host","chủ nhà","🏠","dinner host"],
+["inexpensive","không đắt","💵","inexpensive gift"],["appropriate","phù hợp","✅","appropriate to bring flowers"],["cheongsam","sườn xám","👗","wear a cheongsam"],["mariachi band","ban nhạc mariachi","🎺","mariachi band"],["fast","nhịn ăn","🚫","fast during Ramadan"],
+["abstain","kiêng cữ","🙅","abstain from meat"],["worship","thờ phụng","🙏","worship at the temple"],["set off firecrackers","đốt pháo","🧨","set off firecrackers"],["sweep away bad luck","quét đi vận rủi","🧹","sweep away bad luck"],["longevity","sự trường thọ","🐢","symbol of longevity"],
+["chase away evil spirits","xua đuổi tà ma","👻","chase away evil spirits"],["liberator","người giải phóng","🕊️","the Liberator"],["independence","sự độc lập","🗽","fight for independence"],["memorialize","tưởng niệm","🪦","memorialize the soldiers"],["engagement","sự đính hôn","💍","engagement ring"],
+["get engaged","đính hôn","💍","get engaged"],["ceremony","lễ cưới","⛪","wedding ceremony"],["get married","kết hôn","💒","get married"],["wedding","đám cưới","👰","wedding ceremony"],["reception","tiệc chiêu đãi","🥂","wedding reception"],
+["honeymoon","tuần trăng mật","🏖️","go on a honeymoon"],["fiancé","vị hôn phu","🤵","her fiancé"],["fiancée","vị hôn thê","👰","his fiancée"],["bride","cô dâu","👰","beautiful bride"],["groom","chú rể","🤵","handsome groom"],["newlyweds","vợ chồng mới cưới","💑","the newlyweds"]
+],grammar:[
+  {
+    title:"Adjective clauses: subject relative pronouns", sub:"Mệnh đề tính từ: đại từ quan hệ chủ từ",
+    concept:"Clauses that modify nouns — use who/that for people, that/which for things.",
+    forms:[
+      ["Person","N + who/that + V + ...","A mariachi singer is someone who sings traditional music.","People who celebrate April Fool's Day have fun."],
+      ["Thing","N + that/which + V + ...","Thanksgiving is a celebration that takes place in November.","The parade that commemorates Bastille Day is exciting."]
+    ],
+    usage:["Modify a noun.","Who/that for people, that/which for things."],
+    signals:["who sings","that takes place"],
+    examples:[["A mariachi singer is someone who sings traditional Mexican music.","A mariachi singer is someone who sings traditional Mexican music."]],
+    notes:["Don't use 'who' for things."],
+    warn:["Don't repeat the pronoun: 'The person who he comes' is wrong."]
+  },
+  {
+    title:"Adjective clauses: object relative pronouns", sub:"Mệnh đề tính từ: đại từ quan hệ tân ngữ",
+    concept:"Relative pronouns that work as the object of the clause.",
+    forms:[
+      ["Person","N + who/whom/that + S + V","The person who you invite should bring a gift.","The man whom we invited is from Senegal."],
+      ["Thing","N + that/which + S + V","The song that you were listening to is fado.","The book which I read was good."]
+    ],
+    usage:["Who/whom/that for people as object.","That/which for things as object.","The pronoun can be omitted."],
+    signals:["who you invite","that you bring"],
+    examples:[["The person you invite for dinner should bring a gift.","The person you invite for dinner should bring a gift."]],
+    notes:["Whom is more formal than who."],
+    warn:["Don't double the object pronoun: 'The person who you invite them' is wrong."]
+  }
+]},
+{id:8,title:"Inventions and Discoveries",vocab:[
+["state-of-the-art","công nghệ hiện đại nhất","🚀","state-of-the-art technology"],["cutting-edge","tiên phong","🔪","cutting-edge design"],["high-tech","công nghệ cao","💻","high-tech device"],["top-of-the-line","cao cấp nhất","🏆","top-of-the-line model"],["high-end","cao cấp","💎","high-end product"],
+["first-rate","hạng nhất","🥇","first-rate service"],["innovative","đổi mới, sáng tạo","💡","innovative idea"],["revolutionary","mang tính cách mạng","🌍","revolutionary product"],["novel","mới lạ","🆕","novel approach"],["ashamed","xấu hổ","😳","I'm ashamed to say"],
+["calendar","lịch","📅","put it on my calendar"],["slip one's mind","bị lãng quên","💭","it slipped my mind"],["low-tech","công nghệ thấp","🔨","low-tech solution"],["wacky","kỳ quái","🤪","wacky invention"],["unique","độc đáo","🦄","unique design"],
+["efficient","hiệu quả","⚡","energy-efficient"],["inefficient","kém hiệu quả","🐢","inefficient system"],["practical","thực tế","🛠️","practical solution"],["plow","cái cày","🚜","invent the plow"],["printing press","máy in","🖨️","Gutenberg's printing press"],
+["vaccination","sự tiêm chủng","💉","vaccination program"],["zipper","khóa kéo","🤐","modern zipper"],["antibiotics","thuốc kháng sinh","🦠","discover antibiotics"],["bacteria","vi khuẩn","🦠","disease-causing bacteria"],["virus","vi-rút","🦠","viral infection"],
+["resistance","sự kháng thuốc","🛡️","antibiotic resistance"],["got eaten alive","bị cắn tơi bời","🦟","got eaten alive by mosquitoes"],["brutal","quá tệ","😫","the mosquitoes were brutal"],["bite the bullet","cắn răng chịu đựng","😬","bite the bullet"],["won't hear of it","nhất quyết không đồng ý","🙅","Ben won't hear of it."]
+],grammar:[
+  {
+    title:"The unreal conditional", sub:"Câu điều kiện không có thật",
+    concept:"Express a hypothetical present/future condition and result.",
+    forms:[
+      ["Formula","If + S + V2/ed (were) + ..., S + would/could + V","If I wanted a cutting-edge phone, I'd look for one.","If you were here, we could study together."]
+    ],
+    usage:["Hypothetical condition.","Advice, imagination."],
+    signals:["If I were you","If I had"],
+    examples:[["If I had the money, I'd get a new car myself.","If I had the money, I'd get a new car myself."]],
+    notes:["The if-clause can come first or last."],
+    warn:["Never use 'would' inside the if-clause."]
+  },
+  {
+    title:"The past unreal conditional", sub:"Câu điều kiện không có thật trong quá khứ",
+    concept:"Express an unrealized past condition and hypothetical result.",
+    forms:[
+      ["Formula","If + S + had + V3/ed, S + would/could + have + V3/ed","If I had written it down, I wouldn't have forgotten.","If she had rented a more economical car, she wouldn't have spent so much."]
+    ],
+    usage:["Express regret.","Unrealized past condition."],
+    signals:["If I had known","wouldn't have"],
+    examples:[["If I had written it down, I wouldn't have forgotten.","If I had written it down, I wouldn't have forgotten."]],
+    notes:["Used for regret about the past."],
+    warn:["Never use 'would have' inside the if-clause."]
+  }
+]},
+{id:9,title:"Controversial Issues",vocab:[
+["government","chính phủ","🏛️","form a government"],["politics","chính trị","🏛️","talk about politics"],["constitution","hiến pháp","📜","write a constitution"],["election","cuộc bầu cử","🗳️","general election"],["vote","bỏ phiếu","✅","cast a vote"],
+["campaign","chiến dịch","📢","election campaign"],["democracy","dân chủ","🗽","democratic system"],["monarchy","quân chủ","🤴","constitutional monarchy"],["dictatorship","độc tài","👑","military dictatorship"],["constitutional monarchy","quân chủ lập hiến","👑","constitutional monarchy"],
+["radical","cấp tiến","🔥","radical change"],["liberal","tự do","🕊️","liberal views"],["moderate","ôn hòa","⚖️","moderate position"],["conservative","bảo thủ","🛡️","conservative party"],["reactionary","phản động","🔄","reactionary ideas"],
+["capital punishment","án tử hình","⚖️","abolish capital punishment"],["censorship","kiểm duyệt","🚫","strict censorship"],["raising the voting age","tăng tuổi bầu cử","🗳️","raising the voting age"],["prohibiting smoking indoors","cấm hút thuốc trong nhà","🚭","prohibiting smoking indoors"],["corruption","tham nhũng","💰","fight corruption"],
+["poverty","nghèo đói","🏚️","extreme poverty"],["terrorism","khủng bố","💣","prevent terrorism"],["racism","phân biệt chủng tộc","✊","fight racism"],["discrimination","phân biệt đối xử","🚫","racial discrimination"],["bribe","tiền hối lộ","💵","take a bribe"],
+["starvation","chết đói","🍽️","die of starvation"],["genocide","diệt chủng","💀","prevent genocide"],["holocaust","thảm sát hàng loạt","🕯️","the Holocaust"],["No offense, but...","Không có ý xúc phạm, nhưng...","🙅","No offense, but..."]
+],grammar:[
+  {
+    title:"Non-count nouns: abstract ideas", sub:"Danh từ không đếm được: ý tưởng trừu tượng",
+    concept:"Abstract nouns are always non-count — no 'a/an', no plural.",
+    forms:[
+      ["Non-count","S + V (singular)","Education is an important issue.","The news about politics is always interesting."],
+      ["Common mistakes","No 'the', no plural","WRONG: The education is... / Educations are..."]
+    ],
+    usage:["Words like: education, advice, poverty, peace, work, news, information, progress, patience..."],
+    signals:["advice","news","progress"],
+    examples:[["Education is an important issue.","Education is an important issue."]],
+    notes:["'News' always takes a singular verb."],
+    warn:["Don't say 'an advice' — use 'a piece of advice'."]
+  },
+  {
+    title:"Verbs followed by objects and infinitives", sub:"Động từ + Tân ngữ + to V",
+    concept:"Some verbs require an object before 'to V'.",
+    forms:[
+      ["With object","S + V + O + to V","The newspaper reminded all 18-year-olds to vote.","We urged them to write letters."],
+      ["Without object","S + V + to V","She agreed to accept.","They refused to implement."]
+    ],
+    usage:["With object: advise, allow, cause, convince, encourage, invite, permit, persuade, remind, tell, urge, warn...","Without object: agree, decide, desire, hope, learn, need, plan, refuse, want..."],
+    signals:["remind someone to","urge someone to"],
+    examples:[["The newspaper reminded all 18-year-olds to vote.","The newspaper reminded all 18-year-olds to vote."]],
+    notes:["Some verbs take both patterns."],
+    warn:["Don't drop the object with remind, tell, urge."]
+  }
+]},
+{id:10,title:"Beautiful World",vocab:[
+["gulf","vịnh","🌊","Gulf of Mexico"],["ocean","đại dương","🌊","Pacific Ocean"],["mountain range","dãy núi","⛰️","Rocky Mountains"],["national park","vườn quốc gia","🌳","visit a national park"],["bay","vịnh nhỏ","🏖️","bay area"],
+["sea","biển","🌊","Mediterranean Sea"],["volcano","núi lửa","🌋","active volcano"],["lake","hồ","🏞️","Lake Victoria"],["waterfall","thác nước","💦","beautiful waterfall"],["capital","thủ đô","🏙️","capital city"],
+["dangerous","nguy hiểm","⚠️","dangerous path"],["rocky","nhiều đá","🪨","rocky terrain"],["steep","dốc","📐","steep cliff"],["slippery","trơn trượt","🧊","slippery path"],["dark","tối","🌑","dark cave"],
+["exhausting","mệt mỏi","😮‍💨","exhausting hike"],["foggy","sương mù","🌫️","foggy morning"],["snake","con rắn","🐍","watch out for snakes"],["shark","cá mập","🦈","shark in the water"],["jellyfish","con sứa","🪼","sting by jellyfish"],
+["bear","con gấu","🐻","keep an eye out for bears"],["scorpion","bọ cạp","🦂","watch out for scorpions"],["mosquito","con muỗi","🦟","mosquito bite"],["forest","rừng","🌲","dense forest"],["jungle","rừng nhiệt đới","🌴","Amazon jungle"],
+["valley","thung lũng","🏞️","deep valley"],["canyon","hẻm núi","🏜️","Grand Canyon"],["island","hòn đảo","🏝️","tropical island"],["glacier","sông băng","🧊","melting glacier"],["mountainous","nhiều núi","⛰️","mountainous region"],
+["hilly","nhiều đồi","🌄","hilly landscape"],["flat","bằng phẳng","📏","flat land"],["dry / arid","khô cằn","🌵","arid desert"],["lush / green","tươi tốt, xanh mướt","🌿","lush vegetation"],["breathtaking","ngoạn mục","😲","breathtaking view"],
+["spectacular","hùng vĩ","🌟","spectacular scenery"],["extraordinary","phi thường","✨","extraordinary sights"],["amazing","tuyệt vời","🤩","amazing view"],["fantastic","tuyệt vời","💫","fantastic place"],["fresh, clean","trong lành","🌬️","fresh, clean air"],
+["environment","môi trường","🌍","protect the environment"],["pollution","ô nhiễm","🏭","air pollution"],["climate change","biến đổi khí hậu","🌡️","climate change"],["power","năng lượng","⚡","solar power"],["renewable energy","năng lượng tái tạo","🔄","use renewable energy"],
+["energy-efficient","tiết kiệm năng lượng","💡","energy-efficient car"],["fossil fuels","nhiên liệu hóa thạch","🛢️","burn fossil fuels"],["global warming","sự nóng lên toàn cầu","🔥","curb global warming"],["curbing","kiềm chế","🛑","curbing global warming"]
+],grammar:[
+  {
+    title:"Prepositional phrases of place", sub:"Giới từ chỉ địa lý",
+    concept:"Prepositions of geographical location.",
+    forms:[
+      ["North/South of","Mexico is north of Guatemala.","Haikou is south of China.","Vietnam is south of China."],
+      ["In the north/south","Tikal is in the north.","Guatemala City is in the south."],
+      ["On the coast/shore/river","Champerico is on the west coast.","Flores is on the south shore of Lake Petén Itzá."]
+    ],
+    usage:["North of = to the north of.","In the north = within a region.","On the coast = on the shoreline."],
+    signals:["north of","in the south","on the coast"],
+    examples:[["Mexico is north of Guatemala.","Mexico is north of Guatemala."]],
+    notes:["You can also say 'to the north of'."],
+    warn:["Don't say 'in the north of' for a specific location on the north side."]
+  },
+  {
+    title:"Infinitive with too and enough", sub:"Too + adj + to V và adj + enough + to V",
+    concept:"Express that something is too ... to do, or ... enough to do.",
+    forms:[
+      ["Too + adj + to V","S + be + too + adj + to V","It's too dark to go hiking now.","Those cliffs are too steep to climb."],
+      ["For + O","S + be + too + adj + for + O + to V","It's too dangerous for children to go swimming there."],
+      ["Enough + to V","S + be + adj + enough + to V","She's old enough to vote.","He isn't strong enough to lift the box."]
+    ],
+    usage:["Give warnings or explanations.","Too = excessively. Enough = sufficiently."],
+    signals:["too dark","enough to"],
+    examples:[["It's too dark to go hiking now.","It's too dark to go hiking now."]],
+    notes:["Enough comes AFTER the adjective."],
+    warn:["Don't say 'too + adj + to V + O' or 'enough + adj'."]
+  }
+]}
+];
+
+/* ============================================================
+   META
+   ============================================================ */
+const META = {};
+UNITS.forEach(u=>{
+  u.vocab.forEach(v=>{
+    META[v[0]] = {e:v[2], c:v[3]};
+  });
+});
+
+const THEMES = ["terracotta","sage","ochre","clay","ink","plum"];
+const THEME_NAMES = {terracotta:"Terracotta",sage:"Sage",ochre:"Ochre",clay:"Clay",ink:"Ink",plum:"Plum"};
+
+const BADGES = [
+  {id:"first_steps",ic:"👣",nm:"First Steps",ds:"Answer 10 questions",check:S=>S.answered>=10},
+  {id:"week_warrior",ic:"🔥",nm:"Week Warrior",ds:"Streak 7 days",check:S=>S.streak>=7},
+  {id:"perfect_quiz",ic:"💯",nm:"Perfect Quiz",ds:"100% on any quiz",check:S=>S.history.some(h=>h.total>=5&&h.correct===h.total)},
+  {id:"unit_master",ic:"📚",nm:"Unit Master",ds:"95%+ on any unit",check:S=>Object.keys(S.byUnit).some(k=>S.byUnit[k].answered>=5&&S.byUnit[k].correct/S.byUnit[k].answered>=0.95)},
+  {id:"polyglot",ic:"🌍",nm:"Polyglot",ds:"Try all 10 units",check:S=>Object.keys(S.byUnit).filter(k=>S.byUnit[k].answered>0).length>=10},
+  {id:"sharpshooter",ic:"🎯",nm:"Sharp Shooter",ds:"Reach Level 5",check:S=>S.level>=5},
+  {id:"brainiac",ic:"🧠",nm:"Brainiac",ds:"Reach Level 10",check:S=>S.level>=10},
+  {id:"xp1000",ic:"⚡",nm:"Power User",ds:"Earn 1000 XP",check:S=>S.xp>=1000},
+  {id:"marathon",ic:"🏃",nm:"Marathon",ds:"Answer 200 questions",check:S=>S.answered>=200},
+  {id:"listener",ic:"🔊",nm:"Listener",ds:"Use listening mode",check:S=>!!S.usedListening},
+  {id:"anki",ic:"📤",nm:"Exporter",ds:"Export to Anki CSV",check:S=>!!S.usedAnkiExport},
+  {id:"streak3",ic:"🌱",nm:"Starter Streak",ds:"Streak 3 days",check:S=>S.streak>=3}
+];
+
+const QUEST_POOL = [
+  {id:"q_answered20",ic:"✏️",ttl:"Answer 20 questions today",target:20,field:"answered",rwd:50},
+  {id:"q_correct15",ic:"✅",ttl:"Get 15 correct today",target:15,field:"correct",rwd:40},
+  {id:"q_quiz3",ic:"🎯",ttl:"Complete 3 quizzes today",target:3,field:"quizzes",rwd:60},
+  {id:"q_xp80",ic:"⚡",ttl:"Earn 80 XP today",target:80,field:"xp",rwd:30},
+  {id:"q_grammar5",ic:"📐",ttl:"Answer 5 grammar questions",target:5,field:"grammar",rwd:40}
+];
+
+/* ============================================================
+   SUPABASE
+   ============================================================ */
+const SUPABASE_URL = "https://gxurkfzcabklnkgnkays.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_k4n6mKKdHdPj0LbzROZOEQ_uQEFS1MO";
+let supabaseClient = null;
+function supabaseReady(){return !!(SUPABASE_URL && SUPABASE_ANON_KEY)}
+function getSupabase(){
+  if(supabaseClient)return supabaseClient;
+  if(!supabaseReady())return null;
+  if(!window.supabase){console.warn("Supabase SDK not loaded");return null}
+  supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  return supabaseClient;
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const DEF = {xp:0,level:1,streak:0,lastDay:"",answered:0,correct:0,
+  byUnit:{}, wrongBank:{}, history:[], theme:"light", color:"terracotta", fontSize:16,
+  srs:{}, freezes:1, freezeUsedDate:"", badges:[], usedListening:false, usedAnkiExport:false,
+  daily:{date:"",answered:0,correct:0,quizzes:0,xp:0,grammar:0,quests:[],questsDone:[]},
+  abMode:true, abStats:{mcq:{c:0,t:0},fill:{c:0,t:0}},
+  sound:false, haptic:true,
+  activeDays:[],
+  lastSession:null,
+  firstRun:true,
+  player:{name:"You",email:null,userId:null,loggedIn:false}};
+
+let S = load();
+let badgeQueue=[];
+
+function load(){
+  try{
+    const r=localStorage.getItem("TN3hub_v5");
+    if(r)return {...clone(DEF),...JSON.parse(r)};
+    return clone(DEF);
+  }catch(e){return clone(DEF)}
+}
+function save(){try{localStorage.setItem("TN3hub_v5",JSON.stringify(S))}catch(e){}}
+function num(v,def){return (typeof v==="number" && isFinite(v))?v:def}
+
+function ensureShape(){
+  if(!S||typeof S!=="object")S=clone(DEF);
+  ["xp","level","streak","answered","correct","freezes","fontSize"].forEach(k=>{S[k]=num(S[k],DEF[k])});
+  if(S.level<1)S.level=1;
+  if(!S.byUnit||typeof S.byUnit!=="object")S.byUnit={};
+  if(!S.wrongBank||typeof S.wrongBank!=="object")S.wrongBank={};
+  if(!S.srs||typeof S.srs!=="object")S.srs={};
+  if(!Array.isArray(S.history))S.history=[];
+  if(!Array.isArray(S.badges))S.badges=[];
+  if(!Array.isArray(S.activeDays))S.activeDays=[];
+  if(typeof S.sound!=="boolean")S.sound=false;
+  if(typeof S.haptic!=="boolean")S.haptic=true;
+  if(typeof S.firstRun!=="boolean")S.firstRun=true;
+  if(typeof S.abMode!=="boolean")S.abMode=true; // internal only, always on
+  if(typeof S.usedListening!=="boolean")S.usedListening=false;
+  if(typeof S.usedAnkiExport!=="boolean")S.usedAnkiExport=false;
+  if(typeof S.lastDay!=="string")S.lastDay="";
+  if(typeof S.freezeUsedDate!=="string")S.freezeUsedDate="";
+
+  if(!S.daily||typeof S.daily!=="object")S.daily=clone(DEF.daily);
+  if(typeof S.daily.date!=="string")S.daily.date="";
+  ["answered","correct","quizzes","xp","grammar"].forEach(k=>{S.daily[k]=num(S.daily[k],0)});
+  if(!Array.isArray(S.daily.quests))S.daily.quests=[];
+  if(!Array.isArray(S.daily.questsDone))S.daily.questsDone=[];
+
+  if(!S.abStats||typeof S.abStats!=="object")S.abStats={};
+  if(!S.abStats.mcq||typeof S.abStats.mcq!=="object")S.abStats.mcq={c:0,t:0};
+  if(!S.abStats.fill||typeof S.abStats.fill!=="object")S.abStats.fill={c:0,t:0};
+  S.abStats.mcq.c=num(S.abStats.mcq.c,0);S.abStats.mcq.t=num(S.abStats.mcq.t,0);
+  S.abStats.fill.c=num(S.abStats.fill.c,0);S.abStats.fill.t=num(S.abStats.fill.t,0);
+
+  if(!S.player||typeof S.player!=="object")S.player=clone(DEF.player);
+  if(typeof S.player.name!=="string"||!S.player.name)S.player.name="You";
+  if(typeof S.player.loggedIn!=="boolean")S.player.loggedIn=false;
+
+  if(S.theme!=="dark"&&S.theme!=="light")S.theme="light";
+  if(!THEMES.includes(S.color)){
+    const mig={"cyan":"terracotta","blue":"sage","orange":"ochre","green":"sage","pink":"plum","mono":"ink"};
+    S.color=mig[S.color]||"terracotta";
+  }
+  UNITS.forEach(u=>{
+    const s=S.byUnit[u.id];
+    if(!s||typeof s!=="object")S.byUnit[u.id]={answered:0,correct:0};
+    else{s.answered=num(s.answered,0);s.correct=num(s.correct,0)}
+  });
+}
+function resetState(){S=clone(DEF);ensureShape();refreshDaily();save()}
+function wordKey(unitId,en){return `u${unitId}:${en}`}
+
+/* ============================================================
+   SRS — SM-2 + queue-based selection (no bias)
+   ============================================================ */
+function srsGet(unitId,en){
+  const k=wordKey(unitId,en);
+  if(!S.srs[k])S.srs[k]={interval:0,ease:2.5,next:today(),reps:0,lapses:0};
+  return S.srs[k];
+}
+function srsUpdate(unitId,en,quality){
+  const s=srsGet(unitId,en);
+  if(quality>=3){
+    if(s.reps===0)s.interval=1;
+    else if(s.reps===1)s.interval=6;
+    else s.interval=Math.round(s.interval*s.ease);
+    s.ease=Math.max(1.3,s.ease+(0.1-(5-quality)*(0.08+(5-quality)*0.02)));
+    s.reps++;
+  }else{
+    s.reps=0;s.interval=1;s.lapses++;s.ease=Math.max(1.3,s.ease-0.2);
+  }
+  const d=new Date();d.setDate(d.getDate()+s.interval);
+  s.next=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  save();
+}
+
+/* Queue-based word selection: balanced mix of due + new + reviewed */
+function pickQuizWords(pool, want){
+  const due = [];    // reviewed before, due now
+  const neww = [];   // never reviewed
+  const upcoming = []; // reviewed before, not yet due
+  pool.forEach(p=>{
+    const s = srsGet(p.u, p.en);
+    if(s.reps === 0){ neww.push(p); return; }
+    if(dayDiff(s.next, today()) <= 0) due.push(p);
+    else upcoming.push(p);
+  });
+
+  // Weight: 50% due + 20% new + 30% upcoming (proportional to availability)
+  const dueTarget = Math.min(due.length, Math.ceil(want * 0.5));
+  const newTarget = Math.min(neww.length, Math.ceil(want * 0.2));
+  const upcomingTarget = Math.min(upcoming.length, want - dueTarget - newTarget);
+
+  const picks = [
+    ...shuffle(due).slice(0, dueTarget),
+    ...shuffle(neww).slice(0, newTarget),
+    ...shuffle(upcoming).slice(0, upcomingTarget),
+  ];
+
+  // Fill any remaining slots from the leftovers
+  if(picks.length < want){
+    const pickedSet = new Set(picks.map(p=>p.u + ":" + p.en));
+    const leftovers = pool.filter(p => !pickedSet.has(p.u + ":" + p.en));
+    const need = want - picks.length;
+    const used = new Set(picks.map(p=>p.u + ":" + p.en));
+    for(const p of shuffle(leftovers)){
+      if(picks.length >= want) break;
+      const k = p.u + ":" + p.en;
+      if(!used.has(k)){ picks.push(p); used.add(k); }
+    }
+  }
+
+  return picks;
+}
+
+/* ============================================================
+   WORD OF THE DAY
+   ============================================================ */
+function getWordOfTheDay(){
+  const all=[];
+  UNITS.forEach(u=>u.vocab.forEach(v=>all.push({u:u.id,en:v[0],vi:v[1]})));
+  if(!all.length)return null;
+  const seed=today().split("-").join("");
+  let h=0;for(let i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+  return all[h%all.length];
+}
+
+/* ============================================================
+   DAILY QUESTS
+   ============================================================ */
+function refreshDaily(){
+  const t=today();
+  if(S.daily.date!==t || !Array.isArray(S.daily.quests) || S.daily.quests.length===0){
+    S.daily={date:t,answered:0,correct:0,quizzes:0,xp:0,grammar:0,quests:[],questsDone:[]};
+    const shuffled=shuffle([...QUEST_POOL]).slice(0,3);
+    S.daily.quests=shuffled.map(q=>({...q,done:false}));
+    save();
+  }
+  S.daily.quests.forEach(q=>{
+    if(!q||typeof q!=="object")return;
+    const cur=S.daily[q.field]||0;
+    if(!q.done&&cur>=q.target){
+      q.done=true;
+      if(!S.daily.questsDone.includes(q.id)){
+        S.daily.questsDone.push(q.id);
+        addXpSilent(q.rwd);
+        toast(`Quest complete: +${q.rwd} XP`);
+      }
+    }
+  });
+  save();
+}
+function addXpSilent(n){
+  S.xp=(S.xp||0)+n;
+  if(S.daily)S.daily.xp=(S.daily.xp||0)+n;
+  recomputeLevel();
+  save();renderHud();
+  checkBadges();
+  syncLeaderboard();
+}
+
+/* ============================================================
+   GAMIFICATION
+   ============================================================ */
+function xpToNext(lv){return 100+(lv-1)*50}
+function totalXpFor(lv){let t=0;for(let i=1;i<lv;i++)t+=xpToNext(i);return t}
+function recomputeLevel(){
+  const prev=S.level;
+  S.level=1;
+  let guard=0;
+  while(S.xp-totalXpFor(S.level+1)>=0 && guard++<1000)S.level++;
+  if(S.level>prev && prev>0){sfx.levelUp();haptic([50,30,50,30,50]);confetti(120)}
+}
+function addXp(amount,evt){
+  S.xp=(S.xp||0)+amount;
+  if(S.daily)S.daily.xp=(S.daily.xp||0)+amount;
+  recomputeLevel();
+  save();renderHud();refreshDaily();
+  if(!reduceMotion()){
+    const pop=document.createElement("div");pop.className="xp-pop";pop.textContent="+"+amount+" XP";
+    const hasCoords = evt && typeof evt.clientX==="number" && typeof evt.clientY==="number";
+    const x = hasCoords ? evt.clientX : (window.innerWidth/2);
+    const y = hasCoords ? evt.clientY : 200;
+    pop.style.left=x+"px";pop.style.top=y+"px";
+    document.body.appendChild(pop);
+    setTimeout(()=>pop.remove(),1000);
+  }
+  checkBadges();
+  syncLeaderboard();
+}
+function bumpStreak(){
+  const t=today();
+  if(S.lastDay===t)return;
+  if(!S.lastDay){S.streak=1;S.lastDay=t;save();renderHud();return}
+  const gap=dayDiff(t,S.lastDay);
+  if(gap===1){
+    S.streak=(S.streak||0)+1;
+  }else if(gap>1){
+    const missedDays=gap-1;
+    if(S.freezes>=missedDays){
+      S.freezes-=missedDays;
+      S.streak=(S.streak||0)+1;
+      S.freezeUsedDate=t;
+      toast(`Used ${missedDays} freeze to protect streak`);
+    }else{
+      S.freezes=0;
+      S.streak=1;
+    }
+  }
+  S.lastDay=t;save();renderHud();
+}
+function recordActiveDay(){
+  const t=today();
+  if(!S.activeDays.includes(t)){
+    S.activeDays.push(t);
+    if(S.activeDays.length>400)S.activeDays=S.activeDays.slice(-400);
+  }
+}
+function checkBadges(){
+  const newlyUnlocked=[];
+  BADGES.forEach(b=>{
+    if(!S.badges.includes(b.id)&&b.check(S)){
+      S.badges.push(b.id);
+      newlyUnlocked.push(b);
+    }
+  });
+  if(newlyUnlocked.length){
+    save();
+    newlyUnlocked.forEach((b,i)=>setTimeout(()=>showBadgeModal(b),i*100));
+  }
+}
+function showBadgeModal(b){
+  if($("#badgeModal").classList.contains("show")){
+    badgeQueue.push(b);
+    return;
+  }
+  renderBadgeModal(b);
+  $("#badgeModal").classList.add("show");
+  confetti(80);
+  sfx.levelUp();
+}
+function renderBadgeModal(b){
+  const el=$("#badgeModalIn");
+  el.innerHTML=`
+    <button class="modal-close" aria-label="Close">✕</button>
+    <div style="text-align:center">
+      <div class="ic">${b.ic}</div>
+      <div class="t">Badge Unlocked</div>
+      <div style="font-size:17px;font-weight:600;margin-bottom:8px;color:var(--tx)">${b.nm}</div>
+      <div class="d">${b.ds}</div>
+      <button class="btn btn-primary" id="badgeOkBtn">Continue</button>
+    </div>`;
+  const btn=$("#badgeOkBtn");
+  if(btn)btn.onclick=closeBadgeModal;
+  const close=el.querySelector(".modal-close");
+  if(close)close.onclick=closeBadgeModal;
+}
+function closeBadgeModal(){
+  $("#badgeModal").classList.remove("show");
+  if(badgeQueue.length){
+    const next=badgeQueue.shift();
+    setTimeout(()=>showBadgeModal(next),300);
+  }
+}
+function renderHud(){
+  const xp=$("#hudXp"),lv=$("#hudLevel"),st=$("#hudStreak"),bar=$("#hudXpBar");
+  if(xp)xp.textContent=S.xp||0;
+  if(lv)lv.textContent=S.level||1;
+  if(st)st.textContent=S.streak||0;
+  const cur=(S.xp||0)-totalXpFor(S.level||1);
+  const need=xpToNext(S.level||1);
+  if(bar)bar.style.width=Math.min(100,Math.max(0,cur/need*100))+"%";
+}
+
+/* ============================================================
+   LEADERBOARD
+   ============================================================ */
+const DEMO_LEADERBOARD = [
+  {name:"Alex",level:15,correct:450},
+  {name:"Bella",level:12,correct:380},
+  {name:"Chris",level:10,correct:300},
+  {name:"Diana",level:8,correct:250},
+  {name:"Ethan",level:5,correct:150}
+];
+
+function localLeaderboard(){
+  const me = { name:S.player?.name||"You", level:S.level||1, correct:S.correct||0, me:true };
+  const others = DEMO_LEADERBOARD.filter(d=>d.name!==me.name);
+  return [...others, me].sort((a,b)=>b.level-a.level||b.correct-a.correct).map((x,i)=>({...x,rank:i+1}));
+}
+
+async function cloudLeaderboard(){
+  const sb=getSupabase();
+  if(!sb)return null;
+  try{
+    const {data,error}=await sb.from("leaderboard").select("name,level,correct").order("level",{ascending:false}).order("correct",{ascending:false}).limit(50);
+    if(error)throw error;
+    return (data||[]).map((x,i)=>({...x,rank:i+1,me:x.name===(S.player?.name||"")}));
+  }catch(e){
+    console.warn("Cloud leaderboard error:",e);
+    return null;
+  }
+}
+
+async function syncLeaderboard(showToast = false){
+  const sb = getSupabase();
+  if(!sb || !S.player?.userId) return;
+  try {
+    const row = {
+      user_id: S.player.userId,
+      name: S.player.name || "Player",
+      level: S.level || 1,
+      correct: S.correct || 0,
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await sb.from("leaderboard").upsert(row, { onConflict: "user_id" });
+    if (error) {
+      if (showToast) toast("Sync error: " + error.message, "err");
+    } else if (showToast) {
+      toast("Scores synced");
+    }
+  } catch(e) { console.error("Sync error:", e); }
+}
+
+async function renderLeaderboard(){
+  const el=$("#view-leaderboard");if(!el)return;
+  el.innerHTML=`
+    <div class="h1">Leaderboard</div>
+    <div class="sub">${supabaseReady()?"Global ranking — level & correct answers":"Local ranking — connect Supabase for global play"}</div>
+    <div class="card" style="margin-bottom:18px">
+      <div id="lbBody"><div class="empty"><div class="ic">⏳</div><div class="ttl">Loading…</div></div></div>
+    </div>
+    <div class="card" id="authCard"></div>`;
+  let data=null;
+  if(supabaseReady())data=await cloudLeaderboard();
+  if(!data)data=localLeaderboard();
+  const body=$("#lbBody");
+  if(!data||!data.length){
+    body.innerHTML=`<div class="empty"><div class="ic">🏆</div><div class="ttl">No ranking data yet</div><div class="dsc">Be the first to top the board.</div></div>`;
+  }else{
+    body.innerHTML=data.map(r=>{
+      const medal = r.rank===1?"gold":r.rank===2?"silver":r.rank===3?"bronze":"";
+      return `<div class="lb-row ${r.me?'me':''}">
+        <div class="lb-rank ${medal}">${r.rank===1?"1":r.rank===2?"2":r.rank===3?"3":r.rank}</div>
+        <div class="lb-name">${esc(r.name)}${r.me?'<span class="lb-you">YOU</span>':''}</div>
+        <div class="lb-lv">Lv ${r.level}</div>
+        <div class="lb-correct">${r.correct} ✓</div>
+      </div>`;
+    }).join("");
+  }
+  renderAuthCard();
+}
+
+function renderAuthCard(){
+  const el=$("#authCard");if(!el)return;
+  const loggedIn=!!S.player?.loggedIn;
+  if(!supabaseReady()){
+    el.innerHTML=`
+      <div class="h2">Local mode</div>
+      <div style="color:var(--tx2);font-size:13px;line-height:1.7">
+        Leaderboard is running in <b>local demo mode</b>. To enable cloud accounts and global ranking:
+        <ol style="padding-left:22px;margin-top:10px">
+          <li>Create a Supabase project.</li>
+          <li>Add a table <code>leaderboard</code>: <code>user_id (uuid, PK), name (text), level (int), correct (int), updated_at (timestamptz)</code>.</li>
+          <li>Paste your <code>SUPABASE_URL</code> &amp; <code>SUPABASE_ANON_KEY</code> in the script.</li>
+        </ol>
+      </div>`;
+    return;
+  }
+  if(loggedIn){
+    el.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:600;font-size:15px">${esc(S.player.name||"Player")}</div>
+          <div style="font-size:12px;color:var(--tx2);margin-top:3px">${esc(S.player.email||"")}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" id="lbSync">Sync now</button>
+          <button class="btn btn-danger btn-sm" id="lbLogout">Logout</button>
+        </div>
+      </div>`;
+    const sync=$("#lbSync");if(sync)sync.onclick=async()=>{await syncLeaderboard(true);renderLeaderboard();};
+    const lo=$("#lbLogout");if(lo)lo.onclick=async()=>{
+      const sb=getSupabase();if(sb)await sb.auth.signOut();
+      S.player={name:"You",email:null,userId:null,loggedIn:false};save();
+      renderLeaderboard();
+    };
+    return;
+  }
+  el.innerHTML=`
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button data-auth="login" class="active">Login</button>
+        <button data-auth="signup">Sign up</button>
+      </div>
+      <input id="authName" type="text" placeholder="Display name" autocomplete="off">
+      <input id="authEmail" type="email" placeholder="Email" autocomplete="email">
+      <input id="authPass" type="password" placeholder="Password (min 6)" autocomplete="current-password">
+      <button class="btn btn-primary" id="authGo" style="width:100%;justify-content:center">Login</button>
+      <div class="auth-msg" id="authMsg"></div>
+    </div>`;
+  let mode="login";
+  $$("[data-auth]",el).forEach(b=>b.onclick=()=>{
+    mode=b.dataset.auth;
+    $$("[data-auth]",el).forEach(x=>x.classList.toggle("active",x===b));
+    $("#authGo").textContent=mode==="login"?"Login":"Create account";
+  });
+  const go=$("#authGo");
+  if(go)go.onclick=async()=>{
+    const sb=getSupabase();if(!sb)return;
+    const name=($("#authName").value||"").trim();
+    const email=($("#authEmail").value||"").trim();
+    const pass=$("#authPass").value||"";
+    const msg=$("#authMsg");
+    if(!email||pass.length<6){msg.style.color="var(--r)";msg.textContent="Email and password (min 6) required.";return}
+    msg.style.color="var(--tx2)";msg.textContent="Please wait…";
+    try{
+      if(mode==="signup"){
+        const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{name:name||email.split("@")[0]}}});
+        if(error)throw error;
+        if(data.user){
+          S.player={name:name||email.split("@")[0],email,userId:data.user.id,loggedIn:true};
+          save();await syncLeaderboard();
+          msg.style.color="var(--g)";msg.textContent="Account created.";
+          setTimeout(renderLeaderboard,600);
+        }else{msg.textContent="Check your email to confirm.";}
+      }else{
+        const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+        if(error)throw error;
+        S.player={name:data.user.user_metadata?.name||email.split("@")[0],email,userId:data.user.id,loggedIn:true};
+        save();await syncLeaderboard();
+        msg.style.color="var(--g)";msg.textContent="Logged in.";
+        setTimeout(renderLeaderboard,500);
+      }
+    }catch(e){msg.style.color="var(--r)";msg.textContent=e.message||"Error";}
+  };
+}
+
+/* ============================================================
+   CONFETTI — FPS-capped, auto-disable on low-end
+   ============================================================ */
+const confCanvas=$("#confetti");
+const cctx=confCanvas?confCanvas.getContext("2d"):null;
+let cparts=[],craf=null;
+const MAX_PARTS=300;
+const TARGET_FPS=30;
+const FRAME_MS=1000/TARGET_FPS;
+let lastFrameTs=0;
+function resizeC(){if(confCanvas){confCanvas.width=innerWidth;confCanvas.height=innerHeight}}
+addEventListener("resize",resizeC);resizeC();
+function confetti(n=80){
+  if(!confCanvas||!cctx||reduceMotion())return;
+  if(cparts.length>=MAX_PARTS)return;
+  n=Math.min(n,MAX_PARTS-cparts.length);
+  const colors=["#b85c38","#7f9270","#a87e2e","#a55f7a","#c77843","#8a5c72"];
+  for(let i=0;i<n;i++)cparts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight/2-100,
+    vx:(Math.random()-.5)*10,vy:Math.random()*-14-4,g:.35+Math.random()*.3,life:100+Math.random()*40,
+    size:6+Math.random()*8,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*6.28,vr:(Math.random()-.5)*.3});
+  if(!craf){lastFrameTs=0;craf=requestAnimationFrame(loopC);}
+}
+function loopC(now){
+  if(!cctx)return;
+  if(!lastFrameTs)lastFrameTs=now;
+  if(now-lastFrameTs < FRAME_MS){
+    craf=requestAnimationFrame(loopC);
+    return;
+  }
+  lastFrameTs=now;
+  cctx.clearRect(0,0,confCanvas.width,confCanvas.height);
+  cparts=cparts.filter(p=>p.life>0);
+  cparts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;
+    cctx.save();cctx.translate(p.x,p.y);cctx.rotate(p.rot);cctx.fillStyle=p.color;cctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.6);cctx.restore();});
+  if(cparts.length)craf=requestAnimationFrame(loopC);else{craf=null;cctx.clearRect(0,0,confCanvas.width,confCanvas.height);}
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function go(view,unitId){
+  sfx.click();
+  toggleFocus(false);
+  $$(".view").forEach(v=>v.classList.remove("active"));
+  $$(".nav-item").forEach(n=>n.classList.remove("active"));
+  $$(".mobile-nav button").forEach(n=>n.classList.remove("active"));
+  if(view==="unit"){
+    const v=$("#view-unit");if(v)v.classList.add("active");
+    renderUnit(unitId);
+    const n=$(`#unitNav [data-unit="${unitId}"]`);if(n)n.classList.add("active");
+    S.lastSession={type:"unit",unitId,tab:unitTab,ts:Date.now()};save();
+  }else{
+    const el=$("#view-"+view);if(el)el.classList.add("active");
+    const n=$(`.nav-item[data-view="${view}"]`);if(n)n.classList.add("active");
+    const mn=$(`.mobile-nav button[data-view="${view}"]`);if(mn)mn.classList.add("active");
+    const fns={dashboard:renderDashboard,quiz:renderQuizSetup,leaderboard:renderLeaderboard,analytics:renderAnalytics,badges:renderBadges,search:renderSearch,settings:renderSettings};
+    if(fns[view])fns[view]();
+  }
+  const sb=$("#sidebar");if(sb)sb.classList.remove("open");
+  window.scrollTo({top:0,behavior:reduceMotion()?"auto":"smooth"});
+}
+function renderUnitNav(){
+  const nn=$("#unitNav");if(!nn)return;
+  nn.innerHTML=UNITS.map(u=>`<button class="nav-item" data-unit="${u.id}"><span class="ic">📘</span>Unit ${u.id}: ${esc(u.title)}</button>`).join("");
+  $$("#unitNav [data-unit]").forEach(b=>b.onclick=()=>go("unit",+b.dataset.unit));
+}
+document.addEventListener("click",e=>{
+  const nv=e.target.closest(".nav-item[data-view]");
+  if(nv)go(nv.dataset.view);
+  const mv=e.target.closest(".mobile-nav button");
+  if(mv)go(mv.dataset.view);
+});
+
+/* ============================================================
+   DASHBOARD — simplified: 1 CTA + 2 compact strips
+   ============================================================ */
+function renderDashboard(){
+  const acc=S.answered?Math.round(S.correct/S.answered*100):0;
+  const uRows=UNITS.map(u=>{
+    const st=S.byUnit[u.id]||{answered:0,correct:0};
+    const p=st.answered?Math.round(st.correct/st.answered*100):0;
+    return `<div class="unit-row" onclick="go('unit',${u.id})" role="button" tabindex="0">
+      <div class="num">${u.id}</div>
+      <div class="meta"><div class="ttl">${esc(u.title)}</div>
+      <div class="dt">${u.vocab.length} words · ${st.answered} answered</div>
+      <div class="bar" style="margin-top:10px"><i style="width:${p}%"></i></div></div>
+      <div class="pct">${p}%</div></div>`;
+  }).join("");
+
+  // Continue learning — figure out the best target
+  let continueHTML="";
+  const ls=S.lastSession;
+  const recentUnit = ls && ls.type==="unit" && (Date.now()-ls.ts) < 7*24*3600*1000
+    ? UNITS.find(x=>x.id===ls.unitId) : null;
+  const startUnit = recentUnit || UNITS[0];
+  const primaryLabel = recentUnit ? "Continue Unit "+recentUnit.id : "Start Unit 1";
+  const primaryTitle = recentUnit ? esc(recentUnit.title) : "Begin with "+esc(UNITS[0].title);
+  continueHTML = `
+    <button class="hero-cta" onclick="go('unit',${startUnit.id})" aria-label="${primaryLabel}">
+      <div class="hero-eyebrow">${recentUnit?"Pick up where you left off":"Get started"}</div>
+      <div class="hero-title">${primaryTitle}</div>
+      <div class="hero-sub">${recentUnit?"Vocabulary and grammar — flashcards, quiz, and matching.":startUnit.vocab.length+" words · "+startUnit.grammar.length+" grammar topics"}</div>
+      <div class="hero-arrow">→</div>
+    </button>`;
+
+  // Today's quest (single, most important)
+  const quest = (S.daily?.quests||[])[0];
+  let questHTML="";
+  if(quest){
+    const cur=S.daily[quest.field]||0;
+    const p=Math.min(100,Math.round(cur/quest.target*100));
+    questHTML = `
+      <div class="strip-card">
+        <div class="strip-eyebrow">Today's quest</div>
+        <div class="strip-main">${quest.ic} ${esc(quest.ttl)}</div>
+        <div class="bar" style="height:5px"><i style="width:${p}%"></i></div>
+        <div class="strip-hint">${Math.min(cur,quest.target)} / ${quest.target} · <b style="color:var(--p)">+${quest.rwd} XP</b></div>
+      </div>`;
+  }
+  // Streak
+  const streakHTML = `
+    <div class="strip-card">
+      <div class="strip-eyebrow">Streak</div>
+      <div class="strip-main"><b>${S.streak}</b> ${S.streak===1?"day":"days"} in a row</div>
+      <div class="strip-hint">${S.freezes>0?`🧊 ${S.freezes} freeze available`:"No freeze — study daily to keep your streak"}</div>
+    </div>`;
+
+  const wotd=getWordOfTheDay();
+  const wotdHTML = wotd?`
+    <div class="card" style="margin-top:24px">
+      <div class="h2" style="font-size:15px;margin-bottom:10px">Word of the day</div>
+      <div class="wotd" style="border:none;padding:0;background:transparent">
+        <div class="en">${esc(wotd.en)}</div>
+        <div class="vi">${esc(wotd.vi)} <span style="color:var(--tx3);font-size:12px">· Unit ${wotd.u}</span></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-ghost" data-say="${esc(wotd.en)}">Listen</button>
+          <button class="btn btn-sm btn-ghost" onclick="go('unit',${wotd.u})">Study Unit ${wotd.u}</button>
+        </div>
+      </div>
+    </div>`:"";
+
+  const el=$("#view-dashboard");if(!el)return;
+  el.innerHTML=`
+    <div class="h1">Hello</div>
+    <div class="sub">Pick up where you left off.</div>
+    ${continueHTML}
+    <div class="strip" style="margin-top:20px">
+      ${questHTML}
+      ${streakHTML}
+    </div>
+    ${wotdHTML}
+    <div class="card" style="margin-top:24px">
+      <div class="h2">All units</div>
+      <div class="sub">Tap any unit to study.</div>
+      ${uRows}
+    </div>
+    <div class="card" style="margin-top:18px;background:var(--bg2);border-style:dashed">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:600;font-size:14px;color:var(--tx)">Want more detail?</div>
+          <div style="font-size:12.5px;color:var(--tx2);margin-top:2px">Weak words, accuracy trends, history — all in Analytics.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-ghost" onclick="go('analytics')">Open Analytics</button>
+          <button class="btn btn-sm btn-ghost" onclick="go('badges')">${S.badges.length}/${BADGES.length} badges</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   BADGES VIEW
+   ============================================================ */
+function renderBadges(){
+  const el=$("#view-badges");if(!el)return;
+  const cards=BADGES.map(b=>{
+    const unlocked=S.badges.includes(b.id);
+    return `<div class="badge ${unlocked?'':'locked'}">
+      <div class="ic">${b.ic}</div>
+      <div class="nm">${b.nm}</div>
+      <div class="ds">${b.ds}</div>
+    </div>`;
+  }).join("");
+  el.innerHTML=`
+    <div class="h1">Achievements</div>
+    <div class="sub">${S.badges.length} of ${BADGES.length} unlocked.</div>
+    <div class="bar" style="height:5px;margin-bottom:26px"><i style="width:${S.badges.length/BADGES.length*100}%"></i></div>
+    <div class="badge-grid">${cards}</div>
+  `;
+}
+
+/* ============================================================
+   UNIT VIEW
+   ============================================================ */
+let unitTab="flash";
+let unitState={id:1,fcOrder:[],fcIdx:0,fcUnit:0,flipped:false,mcq:null,fill:null,match:null,cloze:null};
+function renderUnit(id){
+  id=Number(id);
+  const u=UNITS.find(x=>x.id===id);
+  if(!u){toast("Unit does not exist","err");return}
+  unitState.id=id;
+  const el=$("#view-unit");if(!el)return;
+  el.innerHTML=`
+    <div class="h1">Unit ${u.id} · ${esc(u.title)}</div>
+    <div class="sub">${u.vocab.length} words · ${u.grammar.length} grammar topics</div>
+    <div class="tabs" role="tablist">
+      <button class="tab" data-tab="flash" role="tab">Flashcards</button>
+      <button class="tab" data-tab="mcq" role="tab">Multiple choice</button>
+      <button class="tab" data-tab="fill" role="tab">Fill-in</button>
+      <button class="tab" data-tab="match" role="tab">Matching</button>
+      <button class="tab" data-tab="cloze" role="tab">Cloze</button>
+      <button class="tab" data-tab="grammar" role="tab">Grammar</button>
+    </div>
+    <div id="unitBody"></div>`;
+  $$(".tab",el).forEach(t=>t.onclick=()=>{unitTab=t.dataset.tab;sfx.click();renderUnitBody(id);S.lastSession={type:"unit",unitId:id,tab:unitTab,ts:Date.now()};save()});
+  renderUnitBody(id);
+}
+function renderUnitBody(id){
+  $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===unitTab));
+  const u=UNITS.find(x=>x.id===id);
+  if(!u)return;
+  const el=$("#unitBody");if(!el)return;
+  if(unitTab==="flash"){el.innerHTML=flashHTML(u);initFlash();}
+  else if(unitTab==="mcq"){newMCQ(u);el.innerHTML=mcqHTML();initMCQ();}
+  else if(unitTab==="fill"){newFill(u);el.innerHTML=fillHTML();initFill();}
+  else if(unitTab==="match"){newMatch(u);el.innerHTML=matchHTML();initMatch();}
+  else if(unitTab==="cloze"){newCloze(u);el.innerHTML=clozeHTML();initCloze();}
+  else el.innerHTML=grammarHTML(u);
+}
+function getMeta(en){return META[en.toLowerCase()]||META[en]||{e:"",c:""}}
+
+function flashHTML(u){
+  if(unitState.fcUnit!==u.id || !unitState.fcOrder.length){
+    unitState.fcOrder=shuffle(u.vocab);
+    unitState.fcIdx=0;
+    unitState.fcUnit=u.id;
+  }
+  unitState.flipped=false;
+  return `<div class="fc-stage">
+    <div class="fc" id="fcCard" role="button" tabindex="0" aria-label="Flashcard. Tap to reveal meaning">
+      <div class="fc-face fc-front">
+        <div class="emoji" id="fcEmoji"></div>
+        <div class="word" id="fcWord"></div>
+        <div class="hint">Tap to flip · swipe ← →</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="meaning" id="fcMeaning"></div>
+        <div class="colloc" id="fcColloc" style="display:none"></div>
+        <div class="hint">Tap to flip back</div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+    <button class="btn btn-ghost" id="fcPrev" aria-label="Previous">← Prev</button>
+    <button class="btn btn-primary" id="fcSpeak" aria-label="Speak">Speak</button>
+    <button class="btn btn-primary" id="fcNext" aria-label="Next">Next →</button>
+    <button class="btn btn-ghost" id="fcShuffle" aria-label="Shuffle">Shuffle</button>
+  </div>
+  <div id="fcProg" style="text-align:center;margin-top:16px;color:var(--tx2);font-size:12.5px;letter-spacing:0.04em"></div>`;
+}
+function initFlash(){
+  const c=$("#fcCard");if(!c)return;
+  let touchStartX=0,touchStartY=0,touchHandled=false;
+  c.addEventListener("touchstart",e=>{
+    touchStartX=e.touches[0].clientX;
+    touchStartY=e.touches[0].clientY;
+    touchHandled=false;
+  },{passive:true});
+  c.addEventListener("touchend",e=>{
+    const dx=e.changedTouches[0].clientX-touchStartX;
+    const dy=e.changedTouches[0].clientY-touchStartY;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){
+      e.preventDefault();
+      haptic(10);
+      if(dx>0){if(window._fcPrev)window._fcPrev()}else{if(window._fcNext)window._fcNext()}
+      touchHandled=true;
+    }else if(Math.abs(dy)>50){
+      touchHandled=true;
+      return;
+    }else{
+      e.preventDefault();
+      c.classList.toggle("flip");unitState.flipped=c.classList.contains("flip");
+      sfx.flip();haptic(8);
+      touchHandled=true;
+    }
+    setTimeout(()=>{touchHandled=false},400);
+  },{passive:false});
+  c.onclick=()=>{
+    if(touchHandled)return;
+    c.classList.toggle("flip");unitState.flipped=c.classList.contains("flip");
+    sfx.flip();haptic(8);
+  };
+  const u=UNITS.find(x=>x.id===unitState.id);if(!u)return;
+  const set=()=>{
+    const pair=unitState.fcOrder[unitState.fcIdx];if(!pair)return;
+    const [en,vi]=pair;
+    const m=getMeta(en);
+    const w=$("#fcWord"),mm=$("#fcMeaning"),p=$("#fcProg"),em=$("#fcEmoji"),col=$("#fcColloc");
+    if(w)w.textContent=en;if(mm)mm.textContent=vi;
+    if(em)em.textContent=m.e||"";
+    if(col){if(m.c){col.textContent="— "+m.c;col.style.display="block"}else{col.style.display="none"}}
+    c.classList.remove("flip");unitState.flipped=false;
+    if(p)p.textContent=`${unitState.fcIdx+1} / ${unitState.fcOrder.length}`;
+  };
+  set();
+  const prevFc=()=>{unitState.fcIdx=(unitState.fcIdx-1+unitState.fcOrder.length)%unitState.fcOrder.length;set()};
+  const nextFc=()=>{unitState.fcIdx=(unitState.fcIdx+1)%unitState.fcOrder.length;set()};
+  window._fcPrev=prevFc;window._fcNext=nextFc;
+  const p=$("#fcPrev"),n=$("#fcNext"),sh=$("#fcShuffle"),sp=$("#fcSpeak");
+  if(p)p.onclick=prevFc;
+  if(n)n.onclick=nextFc;
+  if(sh)sh.onclick=()=>{unitState.fcOrder=shuffle(u.vocab);unitState.fcIdx=0;set();sfx.click()};
+  if(sp)sp.onclick=()=>{
+    const pair=unitState.fcOrder[unitState.fcIdx];
+    if(pair)speak(pair[0]);
+  };
+}
+
+/* TTS — pick the most natural available voice */
+let _ttsVoice = null;
+function pickTTSVoice(){
+  if(_ttsVoice) return _ttsVoice;
+  if(!("speechSynthesis" in window)) return null;
+  const voices = speechSynthesis.getVoices();
+  if(!voices || !voices.length) return null;
+  const prefs = [
+    "Google US English", "Google UK English Female",
+    "Samantha", "Alex", "Karen", "Daniel", "Moira",
+    "Microsoft Aria", "Microsoft Zira", "Microsoft Mark",
+    "en-US", "en-GB", "en-AU"
+  ];
+  for(const p of prefs){
+    const v = voices.find(v => v.name.includes(p) || v.lang === p);
+    if(v) { _ttsVoice = v; return v; }
+  }
+  const en = voices.find(v => v.lang && v.lang.startsWith("en"));
+  _ttsVoice = en || voices[0];
+  return _ttsVoice;
+}
+if("speechSynthesis" in window){
+  speechSynthesis.onvoiceschanged = () => { _ttsVoice = null; pickTTSVoice(); };
+}
+function speak(text){
+  if(!("speechSynthesis" in window)){toast("Browser does not support speech","err");return}
+  const v = pickTTSVoice();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";
+  u.rate=0.92;
+  u.pitch=1.0;
+  if(v) u.voice = v;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+  S.usedListening=true;save();checkBadges();
+}
+
+function newMCQ(u){
+  if(!u||!Array.isArray(u.vocab)||!u.vocab.length){unitState.mcq=null;return}
+  const pool=u.vocab;
+  const [en,vi]=rnd(pool);
+  const isEnToVi=Math.random()<0.6;
+  const others=shuffle(pool.filter(x=>x[0]!==en)).slice(0,3);
+  const opts=shuffle([{t:isEnToVi?vi:en,ok:true},...others.map(o=>({t:isEnToVi?o[1]:o[0],ok:false}))]);
+  unitState.mcq={en,vi,isEnToVi,opts,answered:false};
+}
+function mcqHTML(){
+  const m=unitState.mcq;if(!m)return"<div class='q-card'>No question.</div>";
+  return `<div class="q-card">
+    <div class="q-prompt">${m.isEnToVi?`<span class="en">"${esc(m.en)}"</span> means?`:`Which English word means <span class="en">"${esc(m.vi)}"</span>?`}</div>
+    <div class="q-choices" id="mcqChoices">
+      ${m.opts.map((o,i)=>`<button class="choice" data-i="${i}"><span class="k">${"ABCD"[i]||"?"}</span><span>${esc(o.t)}</span></button>`).join("")}
+    </div>
+    <div id="mcqFb"></div>
+  </div>`;
+}
+function initMCQ(){
+  const box=$("#mcqChoices");if(!box)return;
+  box.onclick=e=>{
+    const b=e.target.closest(".choice");if(!b)return;
+    const m=unitState.mcq;if(!m||m.answered)return;m.answered=true;
+    const idx=+b.dataset.i;if(!m.opts[idx])return;
+    const ok=m.opts[idx].ok;
+    $$("#mcqChoices .choice").forEach((c,i)=>{if(m.opts[i]&&m.opts[i].ok)c.classList.add("correct");if(i===idx&&!ok)c.classList.add("wrong")});
+    if(ok){addXp(10,e);feedbackOK(e);}else{feedbackNO();}
+    recordAnswer(unitState.id,ok,m.en,"mcq");
+    const fb=document.createElement("div");fb.className="feedback "+(ok?"ok":"no");
+    fb.textContent=ok?"Correct":`Correct answer: ${m.opts.find(o=>o.ok)?.t??"?"}`;
+    const fbe=$("#mcqFb");if(fbe){fbe.innerHTML="";fbe.appendChild(fb)}
+    const nb=document.createElement("button");nb.className="btn btn-primary";nb.style.marginTop="16px";nb.textContent="Next →";
+    nb.onclick=()=>{newMCQ(UNITS.find(x=>x.id===unitState.id));const ube=$("#unitBody");if(ube){ube.innerHTML=mcqHTML();initMCQ()}};
+    if(fbe)fbe.appendChild(nb);
+  };
+}
+function newFill(u){
+  if(!u||!Array.isArray(u.vocab)||!u.vocab.length){unitState.fill=null;return}
+  const [en,vi]=rnd(u.vocab);unitState.fill={en,vi,checked:false};
+}
+function fillHTML(){
+  const f=unitState.fill;if(!f)return"<div class='q-card'>No question.</div>";
+  const hintHTML = f.en ? `Hint: ${f.en.length} characters, starts with "${f.en[0].toUpperCase()}"` : "";
+  return `<div class="q-card">
+    <div class="q-prompt">Type the English word for: <span class="en">"${esc(f.vi)}"</span></div>
+    <div style="color:var(--tx3);font-size:12.5px;margin-bottom:18px">${esc(hintHTML)}</div>
+    <input class="fill-input" id="fillIn" placeholder="Type here…" autocomplete="off" spellcheck="false" aria-label="Answer">
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="fillCheck">Check</button>
+      <button class="btn btn-ghost" id="fillHint">Hint</button>
+      <button class="btn btn-ghost" id="fillShow">Show answer</button>
+    </div>
+    <div id="fillFb"></div>
+  </div>`;
+}
+function initFill(){
+  const inp=$("#fillIn");if(!inp)return;
+  inp.focus();
+  const next=()=>{newFill(UNITS.find(x=>x.id===unitState.id));const ube=$("#unitBody");if(ube){ube.innerHTML=fillHTML();initFill()}};
+  let done=false;
+  const advance=()=>{const nb=document.querySelector("#fillFb button.btn-primary");if(nb)nb.click();};
+  const check=()=>{
+    const f=unitState.fill;if(!f||f.checked||done)return;done=true;f.checked=true;
+    const ok=answersMatch(inp.value,f.en);
+    inp.classList.add(ok?"correct":"wrong");
+    if(ok){addXp(15);feedbackOK();}else{feedbackNO();}
+    recordAnswer(unitState.id,ok,f.en,"fill");
+    const fb=document.createElement("div");fb.className="feedback "+(ok?"ok":"no");
+    fb.textContent=ok?"Perfect":`Correct answer: ${f.en}`;
+    const fbe=$("#fillFb");if(fbe)fbe.appendChild(fb);
+    const nb=document.createElement("button");nb.className="btn btn-primary";nb.style.marginTop="16px";nb.textContent="Next →";
+    nb.onclick=next;if(fbe)fbe.appendChild(nb);
+  };
+  const cb=$("#fillCheck");if(cb)cb.onclick=check;
+  inp.onkeydown=e=>{
+    if(e.key!=="Enter")return;
+    e.preventDefault();
+    if(!done){check();return}
+    advance();
+  };
+  const hb=$("#fillHint");
+  if(hb)hb.onclick=()=>{
+    const f=unitState.fill;if(!f)return;
+    toast(`Hint: "${f.en.slice(0,Math.max(2,Math.floor(f.en.length/3)))}…"`);
+  };
+  const sb=$("#fillShow");
+  if(sb)sb.onclick=()=>{
+    const f=unitState.fill;if(!f||f.checked||done)return;done=true;f.checked=true;
+    inp.value=f.en;inp.classList.add("wrong");
+    feedbackNO();
+    recordAnswer(unitState.id,false,f.en,"fill");
+    const fb=document.createElement("div");fb.className="feedback no";fb.textContent=`Answer: ${f.en}`;
+    const fbe=$("#fillFb");if(fbe)fbe.appendChild(fb);
+    const nb=document.createElement("button");nb.className="btn btn-primary";nb.style.marginTop="16px";nb.textContent="Next →";
+    nb.onclick=next;if(fbe)fbe.appendChild(nb);
+  };
+}
+function newMatch(u){
+  if(!u||!Array.isArray(u.vocab)||!u.vocab.length){unitState.match=null;return}
+  const picks=shuffle(u.vocab).slice(0,5);
+  if(!picks.length){unitState.match=null;return}
+  unitState.match={picks,
+    left:shuffle(picks.map((p,i)=>({i,t:p[0]}))),
+    right:shuffle(picks.map((p,i)=>({i,t:p[1]}))),
+    sel:null,done:0};
+}
+function matchHTML(){
+  const m=unitState.match;if(!m)return"<div class='q-card'>No matching set.</div>";
+  return `<div class="q-card">
+    <div class="q-prompt">Match English with Vietnamese meaning.</div>
+    <div class="match-grid">
+      <div class="match-col" id="mLeft">${m.left.map(x=>`<button class="match-item" data-side="L" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div>
+      <div class="match-col" id="mRight">${m.right.map(x=>`<button class="match-item" data-side="R" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div>
+    </div>
+    <div id="matchFb" style="margin-top:16px"></div>
+    <button class="btn btn-ghost" id="matchNew" style="margin-top:16px">New set</button>
+  </div>`;
+}
+function initMatch(){
+  const m=unitState.match;if(!m)return;
+  const onClick=e=>{
+    const b=e.target.closest(".match-item");if(!b||b.classList.contains("matched"))return;
+    const side=b.dataset.side,i=+b.dataset.i;
+    if(!m.sel){m.sel={side,i,el:b};b.classList.add("sel");haptic(6);return}
+    if(m.sel.side===side){m.sel.el.classList.remove("sel");m.sel={side,i,el:b};b.classList.add("sel");return}
+    if(m.sel.i===i){
+      m.sel.el.classList.remove("sel");m.sel.el.classList.add("matched");b.classList.add("matched");
+      m.done++;addXp(5);feedbackOK();
+      recordAnswer(unitState.id,true,m.picks[i][0],"match");
+      if(m.done===m.picks.length){confetti(60);addXp(20);sfx.levelUp();const mfe=$("#matchFb");if(mfe)mfe.innerHTML=`<div class="feedback ok">All matched. +20 XP bonus</div>`}
+      m.sel=null;
+    }else{
+      const a=m.sel.el,c=b,ai=m.sel.i;
+      a.classList.add("wrong");c.classList.add("wrong");
+      feedbackNO();
+      recordAnswer(unitState.id,false,m.picks[ai][0],"match");
+      m.sel=null;
+      setTimeout(()=>{a.classList.remove("wrong","sel");c.classList.remove("wrong")},500);
+    }
+  };
+  const L=$("#mLeft"),R=$("#mRight");
+  if(L)L.onclick=onClick;if(R)R.onclick=onClick;
+  const nb=$("#matchNew");
+  if(nb)nb.onclick=()=>{newMatch(UNITS.find(x=>x.id===unitState.id));const ube=$("#unitBody");if(ube){ube.innerHTML=matchHTML();initMatch()}};
+}
+function newCloze(u){
+  if(!u||!Array.isArray(u.grammar)||!u.grammar.length){unitState.cloze=null;return}
+  const allEx=[];
+  u.grammar.forEach(g=>{(g.examples||[]).forEach(e=>{
+    if(Array.isArray(e)&&e[0]&&e[0].split(/\s+/).length>=3)allEx.push({en:e[0],vi:e[1]||""})
+  })});
+  if(!allEx.length){unitState.cloze=null;return}
+  const pick=rnd(allEx);
+  const words=pick.en.split(/\s+/);
+  const stopwords=["a","an","the","is","am","are","was","were","to","of","in","on","at","and","or"];
+  let blankIdx=-1;
+  for(let tries=0;tries<30;tries++){
+    const i=1+Math.floor(Math.random()*(words.length-1));
+    if(i<1||i>=words.length)continue;
+    const w=words[i].replace(/[.,!?;:]/g,"").toLowerCase();
+    if(w.length>=3&&!stopwords.includes(w)){blankIdx=i;break}
+  }
+  if(blankIdx<0)blankIdx=1;
+  if(blankIdx>=words.length){unitState.cloze=null;return}
+  const origWord=words[blankIdx];
+  const cleanWord=origWord.replace(/[.,!?;:]/g,"");
+  if(!cleanWord){unitState.cloze=null;return}
+  const blanked=[...words];blanked[blankIdx]="____";
+  unitState.cloze={sentence:blanked.join(" "),full:pick.en,answer:cleanWord,vi:pick.vi,blankIdx,checked:false};
+}
+function clozeHTML(){
+  const c=unitState.cloze;if(!c)return"<div class='q-card'>No cloze.</div>";
+  const hintHTML = c.answer ? `Hint: ${c.answer.length} characters, starts with "${c.answer[0].toUpperCase()}"` : "";
+  return `<div class="q-card">
+    <div class="q-prompt">Fill in the blank</div>
+    <div style="font-size:17px;line-height:1.7;margin:18px 0;padding:20px;background:var(--bg2);border-radius:6px;color:var(--tx);font-family:'Fraunces',serif">${esc(c.sentence)}</div>
+    ${c.vi?`<div style="color:var(--tx2);font-size:13px;margin-bottom:12px">Meaning: ${esc(c.vi)}</div>`:""}
+    <div style="color:var(--tx3);font-size:12.5px;margin-bottom:18px">${esc(hintHTML)}</div>
+    <input class="fill-input" id="clozeIn" placeholder="Type the missing word…" autocomplete="off" spellcheck="false" aria-label="Answer">
+    <div style="margin-top:18px"><button class="btn btn-primary" id="clozeCheck">Check</button></div>
+    <div id="clozeFb"></div>
+  </div>`;
+}
+function initCloze(){
+  const inp=$("#clozeIn");if(!inp)return;inp.focus();
+  let done=false;
+  const next=()=>{newCloze(UNITS.find(x=>x.id===unitState.id));const ube=$("#unitBody");if(ube){ube.innerHTML=clozeHTML();initCloze()}};
+  const advance=()=>{const nb=document.querySelector("#clozeFb button.btn-primary");if(nb)nb.click();};
+  const check=()=>{
+    const c=unitState.cloze;if(!c||done)return;done=true;
+    const ok=answersMatch(inp.value,c.answer);
+    inp.classList.add(ok?"correct":"wrong");
+    if(ok){addXp(12);feedbackOK();}else{feedbackNO();}
+    recordAnswer(unitState.id,ok,c.answer,"cloze");
+    const fb=document.createElement("div");fb.className="feedback "+(ok?"ok":"no");
+    fb.textContent=ok?"Perfect":`Answer: ${c.answer}  —  "${c.full}"`;
+    const fbe=$("#clozeFb");if(fbe)fbe.appendChild(fb);
+    const nb=document.createElement("button");nb.className="btn btn-primary";nb.style.marginTop="16px";nb.textContent="Next →";
+    nb.onclick=next;if(fbe)fbe.appendChild(nb);
+  };
+  const cb=$("#clozeCheck");if(cb)cb.onclick=check;
+  inp.onkeydown=e=>{
+    if(e.key!=="Enter")return;
+    e.preventDefault();
+    if(!done){check();return}
+    advance();
+  };
+}
+
+/* Grammar mindmap — now HTML/CSS flexbox, responsive */
+function grammarHTML(u){
+  if(!u||!Array.isArray(u.grammar))return"";
+  const mindmap = `
+    <div class="card" style="margin-top:20px">
+      <div class="h2">Grammar mind map · Unit ${u.id}</div>
+      <div class="mindmap">
+        <div class="mindmap-center">Unit ${u.id} · Grammar</div>
+        <div class="mindmap-branches">
+          ${u.grammar.map(g=>{
+            const formula = (g.forms && g.forms[0] && g.forms[0][1]) ? g.forms[0][1] : (g.sub || "");
+            return `<div class="mindmap-branch">
+              <div class="mindmap-branch-title">${esc(g.title||"")}</div>
+              <div class="mindmap-branch-formula">${esc(formula||"")}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>`;
+
+  return `<div style="margin-bottom:20px;padding:16px 20px;background:var(--p-tint);border-left:3px solid var(--p);border-radius:6px">
+    <b style="color:var(--p);font-size:14px">${u.grammar.length} grammar topics</b>
+    <span style="color:var(--tx2);font-size:13px"> · tap to expand</span>
+  </div>` + u.grammar.map((g,i)=>{
+    const forms = (g.forms||[]).map(f=>{
+      const [label,formula,ex1,ex2]=f;
+      return `<div style="margin:12px 0;padding:16px 18px;background:var(--bg2);border-radius:6px;border-left:2px solid var(--a)">
+        <div style="font-weight:600;color:var(--a);font-size:12.5px;margin-bottom:6px;letter-spacing:0.02em">${esc(label)}</div>
+        ${formula?`<div class="g-formula" style="margin:6px 0 10px">${esc(formula)}</div>`:""}
+        ${ex1?`<div class="g-ex">${esc(ex1)}</div>`:""}
+        ${ex2?`<div class="g-ex">${esc(ex2)}</div>`:""}
+      </div>`;
+    }).join("");
+    const usage = (g.usage||[]).map(x=>`<li style="margin:7px 0;color:var(--tx2);font-size:14px">${esc(x)}</li>`).join("");
+    const signals = (g.signals||[]).map(s=>`<span style="display:inline-block;padding:4px 10px;margin:3px 4px 3px 0;background:var(--p-tint);color:var(--p);border-radius:4px;font-size:11.5px;font-weight:600">${esc(s)}</span>`).join("");
+    const examples = (g.examples||[]).map(e=>{
+      const [en,vi]=Array.isArray(e)?e:[e,""];
+      return `<div style="padding:11px 0;border-bottom:1px solid var(--line)">
+        <div style="color:var(--p);font-weight:500;font-size:14px">${esc(en)}
+          <button data-say="${esc(en)}" style="margin-left:8px;opacity:.55;cursor:pointer" aria-label="Speak">🔊</button>
+        </div>
+        ${vi?`<div style="color:var(--tx3);font-size:13px;margin-top:3px">${esc(vi)}</div>`:""}
+      </div>`;
+    }).join("");
+    const notes = (g.notes||[]).map(n=>`<li style="margin:7px 0;color:var(--tx2);font-size:14px">${esc(n)}</li>`).join("");
+    const warns = (g.warn||[]).map(w=>`<div class="g-warn" style="margin:10px 0"><b>Common mistake:</b> ${esc(w)}</div>`).join("");
+    return `<div class="g-card ${i===0?'open':''}" data-g="${i}">
+      <div class="g-head" onclick="this.parentElement.classList.toggle('open')">
+        <div style="flex:1">
+          <div>${esc(g.title)}</div>
+          ${g.sub?`<div style="font-weight:400;font-size:12px;color:var(--tx3);margin-top:3px">${esc(g.sub)}</div>`:""}
+        </div>
+        <span class="ch">▶</span>
+      </div>
+      <div class="g-body"><div class="g-body-in">
+        ${g.concept?`<div style="padding:14px 16px;background:var(--p-tint);border-radius:6px;margin-bottom:18px;font-size:14px;color:var(--tx2);line-height:1.65"><b style="color:var(--p)">Concept.</b> ${esc(g.concept)}</div>`:""}
+        ${forms?`<div style="margin-bottom:18px"><div style="font-weight:600;margin-bottom:10px;color:var(--tx);font-size:13px;letter-spacing:0.04em;text-transform:uppercase">Forms</div>${forms}</div>`:""}
+        ${usage?`<div style="margin-bottom:18px"><div style="font-weight:600;margin-bottom:8px;color:var(--tx);font-size:13px;letter-spacing:0.04em;text-transform:uppercase">Usage</div><ul style="padding-left:22px">${usage}</ul></div>`:""}
+        ${signals?`<div style="margin-bottom:18px"><div style="font-weight:600;margin-bottom:10px;color:var(--tx);font-size:13px;letter-spacing:0.04em;text-transform:uppercase">Signal words</div><div>${signals}</div></div>`:""}
+        ${examples?`<div style="margin:18px 0"><div style="font-weight:600;margin-bottom:10px;color:var(--tx);font-size:13px;letter-spacing:0.04em;text-transform:uppercase">Examples</div>${examples}</div>`:""}
+        ${notes?`<div style="margin-top:18px"><div style="font-weight:600;margin-bottom:8px;color:var(--tx);font-size:13px;letter-spacing:0.04em;text-transform:uppercase">Notes</div><ul style="padding-left:22px">${notes}</ul></div>`:""}
+        ${warns}
+      </div></div>
+    </div>`;
+  }).join("") + mindmap;
+}
+
+function recordAnswer(unitId,correct,en,mode){
+  S.answered++;if(correct)S.correct++;
+  if(S.daily){
+    S.daily.answered=(S.daily.answered||0)+1;
+    if(correct)S.daily.correct=(S.daily.correct||0)+1;
+    if(mode==="grammar")S.daily.grammar=(S.daily.grammar||0)+1;
+  }
+  if(!S.byUnit[unitId])S.byUnit[unitId]={answered:0,correct:0};
+  const st=S.byUnit[unitId];st.answered++;if(correct)st.correct++;
+  if(mode!=="grammar"){
+    const k=wordKey(unitId,en);
+    if(correct){if(S.wrongBank[k]){S.wrongBank[k]--;if(S.wrongBank[k]<=0)delete S.wrongBank[k]}}
+    else S.wrongBank[k]=(S.wrongBank[k]||0)+1;
+    srsUpdate(unitId,en,correct?5:2);
+  }
+  if(mode==="mcq"||mode==="fill"){
+    if(!S.abStats[mode])S.abStats[mode]={c:0,t:0};
+    S.abStats[mode].t++;if(correct)S.abStats[mode].c++;
+  }
+  recordActiveDay();
+  bumpStreak();save();refreshDaily();checkBadges();
+  syncLeaderboard();
+}
+
+/* ============================================================
+   GRAMMAR QUIZ BUILDER
+   ============================================================ */
+function buildGrammarQuestion(u){
+  const bank = GRAMMAR_QUIZ[u.id];
+  if(bank && bank.length){
+    const pick = rnd(bank);
+    const [question, optsArr, correctIdx, correctSentence] = pick;
+    const opts = shuffle(optsArr.map((t,i)=>({t, ok:i===correctIdx})));
+    return {
+      kind: "mcq",
+      unit: u.id,
+      en: "grq:u"+u.id+":"+question,
+      display: question,
+      vi: "",
+      isEnToVi: false,
+      mode: "grammar",
+      prompt: `<div style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--p);text-transform:uppercase;margin-bottom:10px">Grammar · choose the correct answer</div><span style="font-size:16px">${esc(question)}</span>`,
+      opts, w: 3,
+      correctSentence
+    };
+  }
+  return null;
+}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+let quizCfg={count:10,scope:"all",type:"mixed"};
+let quizRun=null;
+let quizFocus=false;
+
+function renderQuizSetup(){
+  const el=$("#view-quiz");if(!el)return;
+  el.innerHTML=`
+    <div class="h1">Quiz</div>
+    <div class="sub">Random questions across ten units. Prioritises weak words.</div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="h2">Number of questions</div>
+      <div class="chips" id="qCount">
+        ${[5,10,20,30].map(n=>`<button class="chip ${n===quizCfg.count?'active':''}" data-v="${n}">${n}</button>`).join("")}
+      </div>
+      <div class="h2" style="margin-top:24px">Scope</div>
+      <div class="chips" id="qScope">
+        <button class="chip ${quizCfg.scope==='1-5'?'active':''}" data-v="1-5">Units 1–5</button>
+        <button class="chip ${quizCfg.scope==='6-10'?'active':''}" data-v="6-10">Units 6–10</button>
+        <button class="chip ${quizCfg.scope==='all'?'active':''}" data-v="all">Units 1–10</button>
+      </div>
+      <div class="h2" style="margin-top:24px">Question type</div>
+      <div class="chips" id="qType">
+        <button class="chip ${quizCfg.type==='mixed'?'active':''}" data-v="mixed">Mixed</button>
+        <button class="chip ${quizCfg.type==='mcq'?'active':''}" data-v="mcq">MCQ</button>
+        <button class="chip ${quizCfg.type==='fill'?'active':''}" data-v="fill">Fill-in</button>
+        <button class="chip ${quizCfg.type==='tf'?'active':''}" data-v="tf">True / False</button>
+        <button class="chip ${quizCfg.type==='grammar'?'active':''}" data-v="grammar">Grammar</button>
+      </div>
+      <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-primary" id="startQuiz" style="font-size:15px;padding:12px 26px">Start</button>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);min-height:44px;cursor:pointer">
+          <input type="checkbox" id="focusMode" ${quizFocus?"checked":""}> Focus mode
+        </label>
+      </div>
+    </div>
+    <div id="quizStage"></div>`;
+  $$("#qCount .chip").forEach(c=>c.onclick=()=>{quizCfg.count=+c.dataset.v;sfx.click();renderQuizSetup()});
+  $$("#qScope .chip").forEach(c=>c.onclick=()=>{quizCfg.scope=c.dataset.v;sfx.click();renderQuizSetup()});
+  $$("#qType .chip").forEach(c=>c.onclick=()=>{quizCfg.type=c.dataset.v;sfx.click();renderQuizSetup()});
+  const sb=$("#startQuiz");if(sb)sb.onclick=startQuiz;
+  const fm=$("#focusMode");if(fm)fm.onchange=()=>{quizFocus=fm.checked;toggleFocus(quizFocus)};
+}
+function toggleFocus(on){
+  document.body.classList.toggle("focus-mode",!!on);
+  if(!on)quizFocus=false;
+}
+function unitsInScope(){
+  if(quizCfg.scope==="1-5")return UNITS.filter(u=>u.id<=5);
+  if(quizCfg.scope==="6-10")return UNITS.filter(u=>u.id>=6);
+  return UNITS;
+}
+function buildQuestion(u,type){
+  if(!u||!Array.isArray(u.vocab)||!u.vocab.length)return null;
+  const pool=u.vocab;
+  const [en,vi]=rnd(pool);
+  if(type==="mcq"){
+    const isEnToVi=Math.random()<0.6;
+    const others=shuffle(pool.filter(x=>x[0]!==en)).slice(0,3);
+    const opts=shuffle([{t:isEnToVi?vi:en,ok:true},...others.map(o=>({t:isEnToVi?o[1]:o[0],ok:false}))]);
+    return {kind:"mcq",unit:u.id,en,vi,isEnToVi,opts,w:3,_answered:false};
+  }
+  if(type==="fill")return {kind:"fill",unit:u.id,en,vi,w:3,_answered:false};
+  if(type==="tf"){
+    const isTrue=Math.random()<0.5;
+    const others=pool.filter(x=>x[0]!==en);
+    const fake=others.length?rnd(others)[1]:(vi+"?");
+    return {kind:"tf",unit:u.id,en,vi:isTrue?vi:fake,realVi:vi,isTrue,w:3,_answered:false};
+  }
+  return null;
+}
+function startQuiz(){
+  const us=unitsInScope();
+  const type=quizCfg.type;
+  if(type==="grammar"){
+    const gPool=[];
+    us.forEach(u=>{if(GRAMMAR_QUIZ[u.id]&&GRAMMAR_QUIZ[u.id].length)gPool.push(u)});
+    if(!gPool.length){toast("No grammar data","err");return}
+    quizRun={questions:[],idx:0,correct:0,answers:[]};
+    const seenKeys=new Set();
+    let tries=0;
+    const maxTries=quizCfg.count*30;
+    while(quizRun.questions.length<quizCfg.count && tries<maxTries){
+      tries++;
+      const u=rnd(gPool);
+      const q=buildGrammarQuestion(u);
+      if(!q)continue;
+      if(seenKeys.has(q.en))continue;
+      seenKeys.add(q.en);
+      quizRun.questions.push(q);
+    }
+    if(!quizRun.questions.length){toast("Could not build grammar questions","err");return}
+    S.daily.quizzes=(S.daily.quizzes||0)+1;save();
+    renderQuizRun();return;
+  }
+  const pool=[];
+  us.forEach(u=>u.vocab.forEach(v=>pool.push({u:u.id,en:v[0],vi:v[1]})));
+  if(!pool.length){toast("No words in scope","err");return}
+
+  // Queue-based selection: 50% due + 20% new + 30% upcoming
+    const picked = pickQuizWords(pool, quizCfg.count);
+  quizRun={questions:[],idx:0,correct:0,answers:[]};
+  const seenMixedKeys=new Set();
+  picked.forEach(p=>{
+    const u=UNITS.find(x=>x.id===p.u);
+    if(!u)return;
+    let t=type;
+    if(type==="mixed"){
+      // Mixed mode: 15% grammar + 85% vocabulary (mcq/fill/tf chia đều)
+      const roll=Math.random();
+      if(roll<0.15){
+        const gq=buildGrammarQuestion(u);
+        if(gq && !seenMixedKeys.has(gq.en)){
+          seenMixedKeys.add(gq.en);
+          quizRun.questions.push(gq);
+          return;
+        }
+      }
+      t=rnd(["mcq","fill","tf"]);
+    }
+    // 🔧 FIX: Không còn A/B override — type user chọn được tôn trọng tuyệt đối
+    const q=buildQuestion(u,t);
+    if(q)quizRun.questions.push(q);
+  });
+  // 🔍 Debug: tự động log nếu môi trường dev
+  if(window.DBG) setTimeout(()=>DBG.quizCheck(), 50);
+  if(!quizRun.questions.length){toast("Could not build questions","err");return}
+  S.daily.quizzes=(S.daily.quizzes||0)+1;save();
+  renderQuizRun();
+}
+function renderQuizRun(){
+  if(!quizRun||!quizRun.questions.length){go("quiz");return}
+  const q=quizRun.questions[quizRun.idx];
+  if(!q){showQuizResults();return}
+  const total=quizRun.questions.length;
+  const pct=Math.round(quizRun.idx/total*100);
+  const stage=$("#quizStage");if(!stage)return;
+  stage.innerHTML=`
+    <div class="card">
+      <div class="qz-top">
+        <div class="qz-counter">Question ${quizRun.idx+1} of ${total} · Unit ${q.unit}</div>
+        <div style="font-weight:600;color:var(--g);font-size:13px">${quizRun.correct} correct</div>
+      </div>
+      <div class="bar qz-bar" style="margin-bottom:24px;height:4px"><i style="width:${pct}%"></i></div>
+      <div id="qBody"></div>
+      <div class="qz-tools">
+        <button class="btn btn-ghost btn-sm" id="quizSkip">Skip</button>
+        <button class="btn btn-ghost btn-sm" id="quizQuit">Quit</button>
+      </div>
+    </div>`;
+  const sk=$("#quizSkip");if(sk)sk.onclick=()=>{quizRun.idx++;if(quizRun.idx>=quizRun.questions.length)showQuizResults();else renderQuizRun()};
+  const qt=$("#quizQuit");if(qt)qt.onclick=()=>{
+    if(confirm("Quit quiz? Progress will not be saved.")){
+      quizRun=null;toggleFocus(false);go("quiz");
+    }
+  };
+  renderQuestionBody(q);
+}
+function renderQuestionBody(q){
+  const el=$("#qBody");if(!el)return;
+  if(q.kind==="mcq"){
+    const promptHTML = q.prompt ? q.prompt : (q.isEnToVi?`<span class="en">"${esc(q.en)}"</span> means?`:`Which word means <span class="en">"${esc(q.vi)}"</span>?`);
+    el.innerHTML=`<div class="q-prompt">${promptHTML}</div>
+      <div class="q-choices">${q.opts.map((o,i)=>`<button class="choice" data-i="${i}"><span class="k">${"ABCD"[i]||"?"}</span><span>${esc(o.t)}</span></button>`).join("")}</div>
+      <div id="qFb"></div>`;
+    const box=el.querySelector(".q-choices");
+    if(box)box.onclick=e=>{
+      if(q._answered)return;
+      const b=e.target.closest(".choice");if(!b)return;
+      const idx=+b.dataset.i;if(!q.opts[idx])return;
+      q._answered=true;
+      const ok=q.opts[idx].ok;
+      el.querySelectorAll(".choice").forEach((c,i)=>{
+        if(q.opts[i]&&q.opts[i].ok)c.classList.add("correct");
+        if(i===idx&&!ok)c.classList.add("wrong");
+      });
+      finishQ(q,ok,e);
+    };
+  }
+  else if(q.kind==="fill"){
+    const promptHTML = q.prompt || `Type the English word for: <span class="en">"${esc(q.vi)}"</span>`;
+    const hintHTML = q.hint2 || (q.en ? `Hint: ${q.en.length} characters, starts with "${q.en[0]}"` : "");
+    el.innerHTML=`<div class="q-prompt">${promptHTML}</div>
+      <div style="color:var(--tx3);font-size:12.5px;margin:12px 0 16px">${esc(hintHTML)}</div>
+      <input class="fill-input" id="qFill" placeholder="Type here…" autocomplete="off" spellcheck="false" aria-label="Answer">
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="qFillCheck">Check</button>
+        <button class="btn btn-ghost" id="qFillHint">Hint</button>
+      </div>
+      <div id="qFb"></div>`;
+    const inp=$("#qFill");if(inp)inp.focus();
+    let done=false;
+    const advance=()=>{const nb=document.querySelector("#qFb button.btn-primary");if(nb)nb.click();};
+    const check=()=>{
+      if(done||!inp)return;done=true;q._answered=true;
+      const ok=answersMatch(inp.value,q.en);inp.classList.add(ok?"correct":"wrong");
+      finishQ(q,ok,null);
+    };
+    const cb=$("#qFillCheck");if(cb)cb.onclick=check;
+    const hb=$("#qFillHint");
+    if(hb)hb.onclick=()=>{if(q.en)toast(`Hint: "${q.en.slice(0,Math.max(2,Math.floor(q.en.length/3)))}…"`)};
+    if(inp)inp.onkeydown=e=>{
+      if(e.key!=="Enter")return;
+      e.preventDefault();
+      if(!done){check();return}
+      advance();
+    };
+  }
+  else if(q.kind==="tf"){
+    el.innerHTML=`<div class="q-prompt">True or false?</div>
+      <div style="font-size:18px;font-weight:500;margin:18px 0;line-height:1.5"><span class="en" style="color:var(--p);font-family:'Fraunces',serif">"${esc(q.en)}"</span> means <span style="color:var(--a);font-family:'Fraunces',serif">"${esc(q.vi)}"</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-primary" data-tf="1">True</button>
+        <button class="btn btn-ghost" data-tf="0">False</button>
+      </div>
+      <div id="qFb"></div>`;
+    el.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{
+      if(q._answered)return;
+      q._answered=true;
+      const picked=b.dataset.tf==="1";const ok=picked===q.isTrue;
+      el.querySelectorAll("[data-tf]").forEach(x=>x.disabled=true);
+      finishQ(q,ok,null);
+    });
+  }
+}
+function finishQ(q,ok,evt){
+  if(ok){
+    quizRun.correct++;
+    addXp(q.mode==="grammar"?15:(q.kind==="fill"?15:10),evt);
+    feedbackOK(evt);
+  }else{
+    feedbackNO();
+  }
+  recordAnswer(q.unit,ok,q.en,q.mode||q.kind);
+  quizRun.answers.push({
+    unit: q.unit,
+    en: q.mode==="grammar" ? (q.display||q.en) : q.en,
+    vi: q.vi,
+    ok,
+    kind: q.kind,
+    mode: q.mode || q.kind
+  });
+  let msg;
+  if(ok)msg=["Correct","Good","On point","Excellent"][Math.floor(Math.random()*4)];
+  else if(q.kind==="fill")msg=`Correct answer: ${esc(q.en)}`;
+  else if(q.kind==="tf")msg=q.isTrue?`This is true — meaning: "${esc(q.realVi)}"`:`This is false — real meaning: "${esc(q.realVi)}"`;
+  else if(q.correctSentence)msg=`Correct answer: <b>${esc(q.correctSentence)}</b>`;
+  else if(q.isEnToVi)msg=`Correct answer: ${esc(q.vi)}`;
+  else msg=`Correct answer: ${esc(q.en)}${q.vi?" = "+esc(q.vi):""}`;
+  const fb=document.createElement("div");fb.className="feedback "+(ok?"ok":"no");
+  if(msg.includes("<"))fb.innerHTML=msg;else fb.textContent=msg;
+  const fbe=$("#qFb");if(fbe){fbe.innerHTML="";fbe.appendChild(fb)}
+  const nb=document.createElement("button");nb.className="btn btn-primary";nb.style.marginTop="16px";
+  const isLast=quizRun.idx+1>=quizRun.questions.length;
+  nb.textContent=isLast?"See results":"Next →";
+  nb.onclick=()=>{
+    quizRun.idx++;
+    if(quizRun.idx>=quizRun.questions.length)showQuizResults();
+    else renderQuizRun();
+  };
+  if(fbe)fbe.appendChild(nb);
+}
+function showQuizResults(){
+  if(!quizRun)return;
+  const total=quizRun.questions.length;
+  const pct=total?Math.round(quizRun.correct/total*100):0;
+  const byUnit={};
+  quizRun.answers.forEach(a=>{byUnit[a.unit]=byUnit[a.unit]||{c:0,t:0};byUnit[a.unit].t++;if(a.ok)byUnit[a.unit].c++});
+  const wrong=quizRun.answers.filter(a=>!a.ok);
+  if(pct>=80)confetti(150);
+  S.history.push({date:today(),total,correct:quizRun.correct,type:quizCfg.type,scope:quizCfg.scope});
+  if(S.history.length>50)S.history=S.history.slice(-50);
+  save();
+  toggleFocus(false);
+  const stage=$("#quizStage");if(!stage)return;
+  stage.innerHTML=`
+    <div class="card">
+      <div style="text-align:center;padding:16px 0 24px;border-bottom:1px solid var(--line);margin-bottom:24px">
+        <div class="h1" style="font-size:44px;margin-bottom:6px">${pct}%</div>
+        <div class="sub" style="margin-bottom:0">${quizRun.correct} of ${total} correct${pct>=80?" · excellent":pct>=60?" · keep practicing":" · review weak units below"}</div>
+      </div>
+      <div class="h2" style="margin-top:8px">Breakdown by unit</div>
+      ${Object.keys(byUnit).sort((a,b)=>a-b).map(u=>{
+        const s=byUnit[u];const p=s.t?Math.round(s.c/s.t*100):0;
+        return `<div class="unit-bar"><div class="lbl">Unit ${u}</div><div class="bar ${p>=70?'g':p>=40?'':'r'}"><i style="width:${p}%"></i></div><div class="pc">${p}%</div></div>`;
+      }).join("")}
+      ${wrong.length?`<div class="h2" style="margin-top:24px">Review these words</div>
+        ${wrong.map(w=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b style="color:var(--p);font-weight:600">${esc(w.en)}</b> ${w.vi?`<span style="color:var(--tx3)">— ${esc(w.vi)}</span>`:""} <span style="font-size:12px;color:var(--tx3);margin-left:8px">Unit ${w.unit}</span></div>`).join("")}`:""}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+        <button class="btn btn-primary" onclick="go('quiz')">New quiz</button>
+        <button class="btn btn-ghost" onclick="go('leaderboard')">Leaderboard</button>
+        <button class="btn btn-ghost" onclick="go('dashboard')">Dashboard</button>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   ANALYTICS
+   ============================================================ */
+function renderHeatmap(){
+  const weeks=12;
+  const totalDays=weeks*7;
+  const end=new Date();
+  const days=[];
+  for(let i=totalDays-1;i>=0;i--){
+    const d=new Date(end);
+    d.setDate(d.getDate()-i);
+    const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    days.push({key,active:(S.activeDays||[]).includes(key),date:d});
+  }
+  const todayKey=today();
+  const cells=days.map(d=>`<div class="hm-cell ${d.active?'on':''} ${d.key===todayKey?'today':''}" title="${d.key}${d.active?' ✓':''}"></div>`).join("");
+  return `<div class="card" style="margin-bottom:18px">
+    <div class="h2">Activity — last ${weeks} weeks</div>
+    <div class="sub">Each cell is one day. Filled = studied.</div>
+    <div class="heatmap">${cells}</div>
+    <div style="font-size:12px;color:var(--tx3);margin-top:12px">${(S.activeDays||[]).length} days studied</div>
+  </div>`;
+}
+function renderAnalytics(){
+  const acc=S.answered?Math.round(S.correct/S.answered*100):0;
+  const bars=UNITS.map(u=>{
+    const s=S.byUnit[u.id]||{answered:0,correct:0};const p=s.answered?Math.round(s.correct/s.answered*100):0;
+    return `<div class="unit-bar"><div class="lbl">U${u.id} ${esc(u.title.slice(0,14))}</div><div class="bar ${p>=70?'g':p>=40?'':'r'}"><i style="width:${p}%"></i></div><div class="pc">${p}%</div></div>`;
+  }).join("");
+  const weakUnits=UNITS.map(u=>{const s=S.byUnit[u.id]||{answered:0,correct:0};return {u,p:s.answered?Math.round(s.correct/s.answered*100):100,answered:s.answered}})
+    .filter(x=>x.answered>=3&&x.p<60).sort((a,b)=>a.p-b.p);
+  const weakWords=Object.entries(S.wrongBank).map(([k,v])=>({k,v,...lookupQ(k)})).filter(x=>x.en).sort((a,b)=>b.v-a.v);
+  const srsDue=Object.entries(S.srs).filter(([k,s])=>dayDiff(s.next,today())<=0).length;
+  const history=S.history.slice(-10).reverse();
+  const el=$("#view-analytics");if(!el)return;
+  el.innerHTML=`
+    <div class="h1">Analytics</div>
+    <div class="sub">Track your progress and find knowledge gaps.</div>
+    <div class="grid g4" style="margin-bottom:22px">
+      <div class="kpi"><div class="lbl">Answered</div><div class="val">${S.answered}</div></div>
+      <div class="kpi"><div class="lbl">Accuracy</div><div class="val">${acc}%</div></div>
+      <div class="kpi"><div class="lbl">Weak words</div><div class="val">${weakWords.length}</div><div class="hint">in SRS</div></div>
+      <div class="kpi"><div class="lbl">SRS due</div><div class="val">${srsDue}</div><div class="hint">to review</div></div>
+    </div>
+    ${renderHeatmap()}
+    <div class="card" style="margin-bottom:18px">
+      <div class="h2">Accuracy by unit</div>
+      ${bars}
+    </div>
+    ${weakUnits.length?`<div class="card" style="margin-bottom:18px;border-color:var(--y-tint)">
+      <div class="h2">Knowledge gaps</div>
+      <div class="sub">Units worth revisiting.</div>
+      ${weakUnits.map(w=>`<div style="padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <b style="color:var(--y);font-weight:600">Unit ${w.u.id} — ${esc(w.u.title)}</b>
+        <span style="color:var(--tx2);font-size:13px">${w.p}% · ${w.answered} answered</span>
+        <button class="btn btn-sm btn-ghost" style="margin-left:auto" onclick="go('unit',${w.u.id})">Study →</button>
+      </div>`).join("")}
+    </div>`:""}
+    ${weakWords.length?`<div class="card" style="margin-bottom:18px">
+      <div class="h2">Weak words</div>
+      <div class="sub">Prioritised by spaced repetition.</div>
+      ${weakWords.slice(0,20).map(w=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:6px">
+        <span><b style="color:var(--p);font-weight:600">${esc(w.en)}</b> <span style="color:var(--tx3)">— ${esc(w.vi)}</span></span>
+        <span><span style="font-size:12px;color:var(--tx3)">U${w.unit}</span> · <b style="color:var(--r)">×${w.v}</b></span>
+      </div>`).join("")}
+    </div>`:""}
+    ${history.length?`<div class="card">
+      <div class="h2">Recent quizzes</div>
+      ${history.map(h=>{
+        const p=h.total?Math.round(h.correct/h.total*100):0;
+        return `<div style="padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <b>${h.correct}/${h.total}</b> <span style="color:var(--tx2)">${p}%</span> <span style="color:var(--tx3)">· ${esc(h.type)} · ${esc(h.date)}</span>
+        </div>`;
+      }).join("")}
+    </div>`:""}
+  `;
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+function renderSearch(){
+  const el=$("#view-search");if(!el)return;
+  el.innerHTML=`
+    <div class="h1">Search</div>
+    <div class="sub">Type English or Vietnamese — search across all ten units.</div>
+    <input class="search-in" id="searchIn" placeholder="e.g. hotel, phòng, driving…" autocomplete="off" aria-label="Search">
+    <div id="searchResults"></div>`;
+  const inp=$("#searchIn");if(!inp)return;inp.focus();
+  const run=()=>{
+    const q=norm(inp.value);
+    const rEl=$("#searchResults");if(!rEl)return;
+    if(!q){rEl.innerHTML=`<div style="color:var(--tx3);padding:24px 0;text-align:center">Start typing to search ${UNITS.reduce((s,u)=>s+u.vocab.length,0)} words…</div>`;return}
+    const res=[];
+    UNITS.forEach(u=>u.vocab.forEach(v=>{
+      if(norm(v[0]).includes(q)||norm(v[1]).includes(q))res.push({u:u.id,en:v[0],vi:v[1]});
+    }));
+    rEl.innerHTML=res.length?res.map(r=>{
+      const m=getMeta(r.en);
+      return `<div class="result">
+        <span style="font-size:20px">${m.e||""}</span>
+        <span class="en">${esc(r.en)}
+          <button data-say="${esc(r.en)}" style="opacity:.55;cursor:pointer;margin-left:4px" aria-label="Speak">🔊</button>
+        </span>
+        <span class="vi">${esc(r.vi)}</span>
+        <span class="u">U${r.u}</span>
+        <button class="btn btn-sm btn-ghost" onclick="go('unit',${r.u})">Study</button>
+      </div>`;
+    }).join(""):`<div class="empty"><div class="ic">🔍</div><div class="ttl">No results</div><div class="dsc">No match for "${esc(inp.value)}"</div></div>`;
+  };
+  let searchTimer=null;
+  inp.oninput=()=>{
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(run,120);
+  };
+  run();
+}
+
+/* ============================================================
+   SHOP MODAL — moved out of topbar
+   ============================================================ */
+function showShop(){
+  const el=$("#shopModalIn");if(!el)return;
+  el.innerHTML=`
+    <button class="modal-close" aria-label="Close">✕</button>
+    <div style="margin-bottom:20px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--p);text-transform:uppercase;margin-bottom:8px">Shop</div>
+      <div style="font-size:24px;font-weight:500;font-family:'Fraunces',serif;color:var(--tx)">Streak Freeze</div>
+      <div style="font-size:13px;color:var(--tx2);margin-top:6px">Protect your streak when you miss a day.</div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-emoji">🧊</div>
+      <div class="shop-name">Streak Freeze</div>
+      <div class="shop-desc">You have <b style="color:var(--p)">${S.freezes}</b> · max 3 · your XP: <b style="color:var(--p)">${S.xp}</b></div>
+      <button class="btn btn-primary" style="width:100%" id="buyFreezeBtn" ${S.xp<50||S.freezes>=3?"disabled":""}>
+        ${S.freezes>=3?"Max reached":"Buy for 50 XP"}
+      </button>
+      <div style="font-size:12px;color:var(--tx3);margin-top:12px">Auto-uses when a day is missed.</div>
+    </div>`;
+  const close=el.querySelector(".modal-close");if(close)close.onclick=closeShop;
+  const bb=$("#buyFreezeBtn");
+  if(bb)bb.onclick=()=>{
+    if(S.freezes>=3){toast("Max 3 freezes reached","err");return}
+    if(S.xp<50){toast("Not enough XP","err");return}
+    if(!confirm(`Buy 1 Streak Freeze for 50 XP?\n\nYou have ${S.xp} XP.\nAfter purchase: ${S.xp-50} XP.`))return;
+    S.xp-=50;
+    recomputeLevel();
+    S.freezes++;
+    save();
+    renderHud();
+    sfx.correct();haptic(20);
+    toast("Freeze purchased");
+    showShop();
+  };
+  $("#shopModal").classList.add("show");
+}
+function closeShop(){$("#shopModal").classList.remove("show")}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function renderSettings(){
+  const el=$("#view-settings");if(!el)return;
+  el.innerHTML=`
+    <div class="h1">Settings</div>
+    <div class="sub">Customise your experience and manage data.</div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="h2">Appearance</div>
+      <div class="set-row">
+        <div><div class="lbl">Dark mode</div><div class="dsc">Easy on the eyes in low light. (Key T)</div></div>
+        <div class="switch ${S.theme==='dark'?'on':''}" id="swTheme" role="switch" aria-checked="${S.theme==='dark'}" tabindex="0"></div>
+      </div>
+      <div class="set-row">
+        <div><div class="lbl">Accent palette</div><div class="dsc">Six warm palettes.</div></div>
+        <div class="chips" id="colorChips">
+          ${THEMES.map(c=>`<button class="chip ${S.color===c?'active':''}" data-c="${c}">${THEME_NAMES[c]}</button>`).join("")}
+        </div>
+      </div>
+      <div class="set-row">
+        <div><div class="lbl">Font size</div><div class="dsc">Currently ${S.fontSize}px</div></div>
+        <input type="range" min="13" max="22" value="${S.fontSize}" id="fsSlider" aria-label="Font size">
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="h2">Feedback</div>
+      <div class="set-row">
+        <div><div class="lbl">Sound</div><div class="dsc">Ting on correct / wrong answers. Off by default.</div></div>
+        <div class="switch ${S.sound?'on':''}" id="swSound" role="switch" aria-checked="${S.sound}" tabindex="0"></div>
+      </div>
+      <div class="set-row">
+        <div><div class="lbl">Haptic (mobile)</div><div class="dsc">Vibrate on answers. On by default.</div></div>
+        <div class="switch ${S.haptic?'on':''}" id="swHaptic" role="switch" aria-checked="${S.haptic}" tabindex="0"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="h2">Shop</div>
+      <div class="set-row">
+        <div><div class="lbl">Streak Freeze</div><div class="dsc">You have ${S.freezes} · protect your streak when life gets busy.</div></div>
+        <button class="btn btn-ghost" id="shopBtn">Open Shop</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="h2">Profile</div>
+      <div class="set-row">
+        <div><div class="lbl">Display name</div><div class="dsc">Shown on the leaderboard.</div></div>
+        <input type="text" id="nameIn" value="${esc(S.player?.name||"You")}" style="padding:9px 14px;border-radius:6px;background:transparent;border:1px solid var(--line-strong);font-weight:500;color:var(--tx);min-height:44px" maxlength="24">
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="h2">Progress</div>
+      <div class="grid g4" style="margin-bottom:22px">
+        <div class="kpi"><div class="lbl">Level</div><div class="val">${S.level}</div></div>
+        <div class="kpi"><div class="lbl">XP</div><div class="val">${S.xp}</div></div>
+        <div class="kpi"><div class="lbl">Streak</div><div class="val">${S.streak}</div></div>
+        <div class="kpi"><div class="lbl">Freezes</div><div class="val">${S.freezes}</div></div>
+      </div>
+      <div class="set-row">
+        <div><div class="lbl">Export Anki (CSV)</div><div class="dsc">Download vocabulary for Anki.</div></div>
+        <button class="btn btn-ghost" id="ankiBtn">Anki CSV</button>
+      </div>
+      <div class="set-row">
+        <div><div class="lbl">Export progress</div><div class="dsc">Download a JSON backup.</div></div>
+        <button class="btn btn-ghost" id="expBtn">Export</button>
+      </div>
+      <div class="set-row">
+        <div><div class="lbl">Import progress</div><div class="dsc">Restore from JSON backup.</div></div>
+        <input type="file" id="impFile" accept="application/json" style="display:none">
+        <button class="btn btn-ghost" id="impBtn">Import</button>
+      </div>
+      <div class="set-row">
+        <div><div class="lbl" style="color:var(--r)">Reset all progress</div><div class="dsc">Clears XP, level, streak, SRS, history.</div></div>
+        <button class="btn btn-danger" id="resetBtn">Reset</button>
+      </div>
+      <div class="set-row">
+        <div><div class="lbl">Review onboarding</div><div class="dsc">Re-open the welcome tour.</div></div>
+        <button class="btn btn-ghost" id="tourBtn">Tour</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="h2">About</div>
+      <div style="color:var(--tx2);font-size:14px;line-height:1.8">
+        <b style="color:var(--tx)">Top Notch 3 — Knowledge Review Hub</b> · v5<br>
+        Ten units · ${UNITS.reduce((s,u)=>s+u.vocab.length,0)} words · ${UNITS.reduce((s,u)=>s+u.grammar.length,0)} grammar topics.<br>
+        Grammar quiz: ${Object.values(GRAMMAR_QUIZ).reduce((s,a)=>s+a.length,0)} questions.<br>
+        Features: flashcards · MCQ · fill-in · matching · cloze · grammar quiz · SRS (SM-2 with queue) · fuzzy answer matching · daily quests · badges · six warm palettes · PWA · Anki export · leaderboard (Supabase-ready).
+      </div>
+    </div>`;
+
+  const wireSwitch=(id,onToggle)=>{
+    const el2=$("#"+id);if(!el2)return;
+    const fire=()=>onToggle(el2);
+    el2.onclick=fire;
+    el2.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fire()}};
+  };
+  wireSwitch("swTheme",el2=>{S.theme=S.theme==="dark"?"light":"dark";save();applyTheme();el2.classList.toggle("on");el2.setAttribute("aria-checked",S.theme==="dark")});
+  wireSwitch("swSound",el2=>{S.sound=!S.sound;save();el2.classList.toggle("on");el2.setAttribute("aria-checked",S.sound);if(S.sound)sfx.correct()});
+  wireSwitch("swHaptic",el2=>{S.haptic=!S.haptic;save();el2.classList.toggle("on");el2.setAttribute("aria-checked",S.haptic);if(S.haptic)haptic(20)});
+
+  $$("#colorChips .chip").forEach(c=>c.onclick=()=>{S.color=c.dataset.c;save();applyTheme();renderSettings()});
+  const fs=$("#fsSlider");if(fs)fs.oninput=e=>{S.fontSize=+e.target.value;document.documentElement.style.setProperty("--fs",S.fontSize+"px");save()};
+  const shopBtn=$("#shopBtn");if(shopBtn)shopBtn.onclick=showShop;
+  const nm=$("#nameIn");if(nm)nm.onchange=()=>{S.player.name=(nm.value||"You").trim().slice(0,24)||"You";save();syncLeaderboard();toast("Name saved")};
+  const eb=$("#expBtn");if(eb)eb.onclick=()=>{
+    const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download=`TN3hub-backup-${today()}.json`;a.click();
+  };  
+  const ab=$("#ankiBtn");if(ab)ab.onclick=exportAnki;
+  const ib=$("#impBtn");if(ib)ib.onclick=()=>{const f=$("#impFile");if(f)f.click()};
+  const impf=$("#impFile");if(impf)impf.onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      try{const d=JSON.parse(r.result);S={...clone(DEF),...d};ensureShape();save();applyTheme();renderHud();toast("Imported");renderSettings()}
+      catch(err){toast("Invalid file","err")}
+    };
+    r.readAsText(f);
+  };
+  const rb=$("#resetBtn");if(rb)rb.onclick=()=>{
+    if(!confirm("Reset all progress? This cannot be undone."))return;
+    resetState();applyTheme();renderHud();toast("Reset complete");renderSettings();
+  };
+  const tb=$("#tourBtn");if(tb)tb.onclick=()=>{S.firstRun=false;save();showOnboarding()};
+}
+function exportAnki(){
+  const rows=[["English","Vietnamese","Emoji","Collocation","Unit"]];
+  UNITS.forEach(u=>{
+    u.vocab.forEach(v=>{
+      const m=getMeta(v[0]);
+      rows.push([v[0],v[1],m.e||"",m.c||"","U"+u.id]);
+    });
+  });
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`TN3hub-anki-${today()}.csv`;a.click();
+  S.usedAnkiExport=true;save();checkBadges();toast("Anki CSV exported");
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme",S.theme||"light");
+  document.documentElement.setAttribute("data-color",S.color||"terracotta");
+  document.documentElement.style.setProperty("--fs",(S.fontSize||16)+"px");
+  const b=$("#themeBtn");if(b)b.textContent=S.theme==="dark"?"☀️":"🌙";
+  const mt=document.querySelector('meta[name="theme-color"]');
+  if(mt)mt.setAttribute("content",S.theme==="light"?"#faf7f2":"#1a1614");
+}
+const tbBtn=$("#themeBtn");if(tbBtn)tbBtn.onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";save();applyTheme();sfx.click()};
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function showOnboarding(){
+  const el=$("#onboardModalIn");if(!el)return;
+  el.innerHTML=`
+    <button class="modal-close" aria-label="Close">✕</button>
+    <div style="margin-bottom:20px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--p);text-transform:uppercase;margin-bottom:8px">Welcome</div>
+      <div style="font-size:26px;font-weight:500;color:var(--tx);font-family:'Fraunces',serif;letter-spacing:-0.01em;line-height:1.2;margin-bottom:6px">TN3 Review Hub</div>
+      <div style="color:var(--tx2);font-size:14px">A calm workspace for the Top Notch 3 course.</div>
+    </div>
+    <div class="ob-step"><div class="num">1</div><div><div class="tt">Study each unit</div><div class="ds">Ten units, each with flashcards, MCQ, fill-in, matching, cloze, and grammar.</div></div></div>
+    <div class="ob-step"><div class="num">2</div><div><div class="tt">Take the combined quiz</div><div class="ds">Random practice across all units, prioritising your weak words.</div></div></div>
+    <div style="margin-top:20px;padding:14px 16px;background:var(--bg2);border-radius:6px;font-size:12.5px;color:var(--tx2);text-align:center">
+      Tip: press <kbd style="padding:2px 8px;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;font-family:monospace;font-size:11px;font-weight:600">?</kbd> to view keyboard shortcuts.
+    </div>
+    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="obStart" style="flex:1;justify-content:center">Start studying</button>
+      <button class="btn btn-ghost" id="obQuiz">Take quiz</button>
+    </div>`;
+  const close=el.querySelector(".modal-close");if(close)close.onclick=closeOnboard;
+  const bs=$("#obStart");if(bs)bs.onclick=()=>{closeOnboard();go("unit",1)};
+  const bq=$("#obQuiz");if(bq)bq.onclick=()=>{closeOnboard();go("quiz")};
+  $("#onboardModal").classList.add("show");
+}
+function closeOnboard(){$("#onboardModal").classList.remove("show");S.firstRun=false;save()}
+function showShortcuts(){
+  const el=$("#shortcutsModalIn");if(!el)return;
+  const rows=[
+    ["T","Toggle light / dark theme"],
+    ["1 – 9, 0","Open Unit 1-9, 0 = Unit 10"],
+    ["Q","Open Quiz"],
+    ["L","Open Leaderboard"],
+    ["A","Open Analytics"],
+    ["B","Open Badges"],
+    ["← / →","Flashcard prev / next"],
+    ["Space","Flip flashcard"],
+    ["1 – 4","Pick answer A / B / C / D"],
+    ["1 / T","Pick True (True / False)"],
+    ["2 / F","Pick False (True / False)"],
+    ["Enter","Next question / check"],
+    ["Esc","Close modal / blur input"],
+    ["?","Show this shortcut list"]
+  ];
+  el.innerHTML=`
+    <button class="modal-close" aria-label="Close">✕</button>
+    <div style="margin-bottom:16px">
+      <div style="font-size:22px;font-weight:500;font-family:'Fraunces',serif">Keyboard shortcuts</div>
+      <div style="color:var(--tx2);font-size:13px;margin-top:4px">Study faster without the mouse.</div>
+    </div>
+    <div class="kbd-list">
+      ${rows.map(r=>`<div class="kbd-row"><span>${r[1]}</span><kbd>${r[0]}</kbd></div>`).join("")}
+    </div>`;
+  const close=el.querySelector(".modal-close");if(close)close.onclick=closeShortcuts;
+  $("#shortcutsModal").classList.add("show");
+}
+function closeShortcuts(){$("#shortcutsModal").classList.remove("show")}
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   ============================================================ */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if($("#badgeModal").classList.contains("show"))return closeBadgeModal();
+    if($("#onboardModal").classList.contains("show"))return closeOnboard();
+    if($("#shortcutsModal").classList.contains("show"))return closeShortcuts();
+    if($("#shopModal").classList.contains("show"))return closeShop();
+  }
+  if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.isContentEditable){
+    if(e.key==="Escape")e.target.blur();
+    return;
+  }
+  if(e.key==="?"||(e.key==="/"&&e.shiftKey)){
+    e.preventDefault();
+    showShortcuts();
+    return;
+  }
+  const inQuizView = $("#view-quiz").classList.contains("active");
+  if((e.key==="t"||e.key==="T") && !inQuizView){
+    if(!e.ctrlKey&&!e.metaKey){S.theme=S.theme==="dark"?"light":"dark";save();applyTheme();return}
+  }
+  if($("#view-dashboard").classList.contains("active")){
+    if(e.key==="q")go("quiz");
+    if(e.key==="l")go("leaderboard");
+    if(e.key==="a")go("analytics");
+    if(e.key==="b")go("badges");
+    if(/^[0-9]$/.test(e.key)){const n=+e.key;if(n>=0&&n<=9)go("unit",n===0?10:n)}
+    return;
+  }
+  if($("#view-unit").classList.contains("active")){
+    if(unitTab==="flash"){
+      if(e.key==="ArrowRight"){e.preventDefault();if(window._fcNext)window._fcNext()}
+      if(e.key==="ArrowLeft"){e.preventDefault();if(window._fcPrev)window._fcPrev()}
+      if(e.key===" "){e.preventDefault();const c=$("#fcCard");if(c)c.click()}
+    }
+    if(unitTab==="mcq"&&/^[1-4]$/.test(e.key)){
+      const btn=$(`#mcqChoices .choice[data-i="${+e.key-1}"]`);if(btn)btn.click();
+    }
+    if(unitTab==="fill"&&e.key==="Enter"){
+      const c=$("#fillCheck");if(c&&!unitState.fill?.checked)c.click();
+    }
+    if(unitTab==="cloze"&&e.key==="Enter"){
+      const c=$("#clozeCheck");if(c)c.click();
+    }
+    return;
+  }
+  if(inQuizView){
+    if(e.key==="Enter"){
+      const fbe=$("#qFb");
+      if(fbe){
+        const btn=fbe.querySelector("button.btn-primary");
+        if(btn){e.preventDefault();btn.click();return}
+      }
+    }
+    const body=$("#qBody");
+    if(body&&body.querySelector(".q-choices")){
+      if(/^[1-4]$/.test(e.key)){const btn=body.querySelector(`.choice[data-i="${+e.key-1}"]`);if(btn)btn.click()}
+    }
+    if(body&&body.querySelector("[data-tf]")){
+      if(e.key==="1"||e.key==="t"){const b=body.querySelector("[data-tf='1']");if(b&&!b.disabled)b.click()}
+      if(e.key==="2"||e.key==="f"){const b=body.querySelector("[data-tf='0']");if(b&&!b.disabled)b.click()}
+    }
+  }
+});
+
+/* ============================================================
+   PWA MANIFEST
+   ============================================================ */
+(function(){
+  const manifest = {
+    name:"Top Notch 3 — Knowledge Review Hub",
+    short_name:"TN3 Hub",
+    start_url:"./",
+    display:"standalone",
+    background_color:"#faf7f2",
+    theme_color:"#b85c38",
+    icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%23b85c38' width='192' height='192' rx='28'/%3E%3Ctext x='96' y='130' text-anchor='middle' font-size='110' font-family='sans-serif' fill='%23fff'%3E🎓%3C/text%3E%3C/svg%3E",sizes:"192x192",type:"image/svg+xml"}]
+  };
+  const blob=new Blob([JSON.stringify(manifest)],{type:"application/json"});
+  const link=document.createElement("link");
+  link.rel="manifest";
+  link.href=URL.createObjectURL(blob);
+  document.head.appendChild(link);
+})();
+
+/* ============================================================
+   INIT
+   ============================================================ */
+async function init(){
+  ensureShape();
+  applyTheme();
+  renderHud();
+  renderUnitNav();
+  refreshDaily();
+  renderDashboard();
+
+  // Pre-warm TTS voice list (async on some browsers)
+  if("speechSynthesis" in window){
+    try{ speechSynthesis.getVoices(); pickTTSVoice(); }catch(e){}
+  }
+
+  const hh=$("#hudHelp");
+  if(hh)hh.onclick=showShortcuts;
+
+  const bm=$("#badgeModal");
+  if(bm)bm.addEventListener("click",e=>{if(e.target.id==="badgeModal")closeBadgeModal()});
+  const om=$("#onboardModal");
+  if(om)om.addEventListener("click",e=>{if(e.target.id==="onboardModal")closeOnboard()});
+  const sm=$("#shortcutsModal");
+  if(sm)sm.addEventListener("click",e=>{if(e.target.id==="shortcutsModal")closeShortcuts()});
+  const shm=$("#shopModal");
+  if(shm)shm.addEventListener("click",e=>{if(e.target.id==="shopModal")closeShop()});
+
+  if(S.firstRun){
+    setTimeout(()=>showOnboarding(),400);
+  }
+
+  document.addEventListener("click",()=>{
+    if(S.sound)sfx.ensure();
+  },{once:true});
+
+  if(supabaseReady()){
+    const sb=getSupabase();
+    if(sb){
+      try{
+        const {data}=await sb.auth.getSession();
+        if(data?.session?.user){
+          const u=data.session.user;
+          S.player={name:u.user_metadata?.name||u.email?.split("@")[0]||"Player",email:u.email,userId:u.id,loggedIn:true};
+          save();
+        }
+      }catch(e){console.warn("Session restore failed",e)}
+    }
+  }
+}
+init();
+</script>
+</body>
+</html>
